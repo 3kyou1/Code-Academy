@@ -1,0 +1,40 @@
+{
+    "spj": false,
+    "test_cases": {
+        "1": {
+            "stripped_output_md5": "e88ad1a4382f3d7633ae60ad7ad9840a",
+            "input_size": 9,
+            "output_size": 15,
+            "input_name": "1.in",
+            "output_name": "1.out"
+        },
+        "2": {
+            "stripped_output_md5": "44ec49ba9b2ef062c23191f187fd1dd6",
+            "input_size": 12,
+            "output_size": 22,
+            "input_name": "2.in",
+            "output_name": "2.out"
+        },
+        "3": {
+            "stripped_output_md5": "389b8b6b746af1992b9c3adccf11c3aa",
+            "input_size": 11,
+            "output_size": 70,
+            "input_name": "3.in",
+            "output_name": "3.out"
+        },
+        "4": {
+            "stripped_output_md5": "d43c3cb046f06ba0789d15e3583ea2de",
+            "input_size": 11,
+            "output_size": 44,
+            "input_name": "4.in",
+            "output_name": "4.out"
+        },
+        "5": {
+            "stripped_output_md5": "96ff6dbfbb92d5704f60dfaa2b0b15e7",
+            "input_size": 8,
+            "output_size": 5,
+            "input_name": "5.in",
+            "output_name": "5.out"
+        }
+    }
+}

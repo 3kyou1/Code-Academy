@@ -1,0 +1,3939 @@
+"problem_id","title","description","input_description","output_description","samples","test_case_id","code","language"
+"126","输出华氏-摄氏温度转换表","<p>输入2个正整数lower和upper（lower≤upper≤100），请输出一张取值范围为[lower，upper]、且每次增加2华氏度的华氏-摄氏温度转换表。</p><p>温度转换的计算公式：C=5×(F−32)/9，其中：C表示摄氏温度，F表示华氏温度。</p>","<p>在一行中输入2个整数，分别表示lower和upper的值，中间用空格分开<br /></p>","<p>第一行输出：&quot;fahr celsius&quot;<br /></p><p style=""text-align: left;"">接着每行输出一个华氏温度fahr（整型）与一个摄氏温度celsius（占据6个字符宽度，靠右对齐，保留1位小数）。</p><p>若输入的范围不合法，则输出&quot;Invalid.&quot;。</p>","[{""input"": ""32 35\n"", ""output"": ""fahr celsius\n32   0.0\n34   1.1\n""}, {""input"": ""40 30\n"", ""output"": ""Invalid.\n""}]","a48ed2689afd64b4335a00c6874b211b","#include <stdio.h>
+int n,m,k,t;
+int main()
+{
+    int i,j;
+    //freopen(""in.txt"",""r"",stdin);
+    int lower,upper;
+    scanf(""%d%d"",&lower,&upper);
+    if(lower>upper || upper>100)
+    {
+        puts(""Invalid."");
+        return 0;
+    }
+    puts(""fahr celsius"");
+    for(i=lower;i<=upper;i+=2)
+    {
+        printf(""%d%6.1f\n"",i,5.0*(i-32)/9);
+    }
+    return 0;
+}","C"
+"127","计算分段函数","<p>计算下列分段函数f(x)的值：<br /></p><p><img alt=""image.png"" src=""/public/upload/5589a76c17.png"" width=""300"" height=""59.85401459854015"" /><br /></p><p>注：可在头文件中包含math.h，并调用sqrt函数求平方根，调用pow函数求幂。<br /></p>","<p>输入在一行中给出实数x。<br /></p>","<p>在一行中按“f(x) = result”的格式输出，其中x与result都保留两位小数。<br /></p>","[{""input"": ""10"", ""output"": ""f(10.00) = 3.16""}, {""input"": ""-0.5"", ""output"": ""f(-0.50) = -2.75""}]","98312d65fd10d3b2cd9b04c8a12196b8","#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+  double x;
+
+  while(scanf(""%lf"",&x) != EOF){
+      double result;
+
+      if(x >= 0)
+        result = sqrt(x);
+      else
+        result = pow(x+1,2) + 2*x + 1/x;
+
+      printf(""f(%.2lf) = %.2lf\n"", x,result);
+
+  }
+
+  return 0;
+}","C"
+"128","天数计算","<p>输入某年某月某日，判断这几一天是这一年的第几天？</p>","<p>分别输入整数形式的某年某月某日</p>","<p>判断这一天是这一年的第几天，输出为整数形式<br /><br /></p>","[{""input"": ""2018 12 6"", ""output"": ""340""}, {""input"": ""2020 3 1"", ""output"": ""61""}]","ae015eb02cfd446004a20651577d046a","#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+  int a,b;
+
+  while(scanf(""%d %d"",&a,&b) != EOF){
+    int res;
+	  res = (a-b)*100.0/b+0.5;
+    if(res < 10)
+      printf(""OK\n"");
+    else if(res < 50)
+      printf(""Exceed %d%%. Ticket 200\n"", res);
+	  else
+      printf(""Exceed %d%%. License Revoked\n"", res);
+
+  }
+  return 0;
+}","C"
+"129","素数个数","<p>给定两个数m和n，求m和n之间的素数个数（包括m,n）,试编写相应程序。</p>","<p>依次输入两个整数m,n，m&lt;n。</p>","<p>输出m,n和n之间的个数，输出为整数形式。</p>","[{""input"": ""2 10\n"", ""output"": ""4""}]","d4eaa2f230241d1f6a8baecdfb5f70d7","#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+int n,m,k,t;
+int main()
+{
+    int i,j;
+    //freopen(""/home/dongyu/桌面/cpp/打印菱形图案/3.in"",""r"",stdin);
+    //freopen(""/home/dongyu/桌面/cpp/打印菱形图案/3.out"",""w"",stdout);
+    scanf(""%d"",&n);
+    for(i=1;i<=n;i+=2)
+    {
+        for(j=1;j<=(n+1)/2-(i+1)/2;j++)
+        {
+            printf(""  "");
+        }
+        for(j=1;j<=i;j++)
+        {
+            printf(""* "");
+        }
+        printf(""\n"");
+    }
+    for(i=n-2;i>=1;i-=2)
+    {
+        for(j=1;j<=(n+1)/2-(i+1)/2;j++)
+        {
+            printf(""  "");
+        }
+        for(j=1;j<=i;j++)
+        {
+            printf(""* "");
+        }
+        printf(""\n"");
+    }
+    return 0;
+}","C"
+"130","方阵循环右移","<p>本题要求编写程序，将给定n×n方阵中的每个元素循环向右移m个位置，即将第0、1、⋯、n−1列变换为第n−m、n−m+1、⋯、n−1、0、1、⋯、n−m−1列。<br /></p>","<p>输入第一行给出两个正整数m和n（1≤n≤6）。接下来一共n行，每行n个整数，表示一个n阶的方阵。<br /></p>","<p>按照输入格式输出移动后的方阵：即输出n行，每行n个整数，每个整数后输出一个空格。<br /></p>","[{""input"": ""2 3\n1 2 3\n4 5 6\n7 8 9\n"", ""output"": ""2 3 1 \n5 6 4 \n8 9 7 \n""}]","f0dce15a91875e718472d17ac6094f77","#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+int n,m,k,t;
+int a[10][10];
+int main()
+{
+    int i,j;
+    //freopen(""/home/dongyu/桌面/cpp/方阵循环右移/5.in"",""r"",stdin);
+    //freopen(""/home/dongyu/桌面/cpp/方阵循环右移/5.out"",""w"",stdout);
+    scanf(""%d%d"",&m,&n);
+    for(i=0;i<n;i++)
+    {
+        for(j=0;j<n;j++)
+        {
+            scanf(""%d"",&a[i][j]);
+        }
+    }
+    for(i=0;i<n;i++)
+    {
+        for(j=0;j<n;j++)
+        {
+            printf(""%d "",a[i][(j-m%n+n)%n]);
+        }
+        printf(""\n"");
+    }
+    return 0;
+}","C"
+"131","猜数字游戏","<p>猜数字游戏是令游戏机随机产生一个100以内的正整数，用户输入一个数对其进行猜测，需要你编写程序自动对其与随机产生的被猜数进行比较，并提示大了（“Too big”），还是小了（“Too small”），相等表示猜到了。如果猜到，则结束程序。程序还要求统计猜的次数，如果1次猜出该数，提示“Bingo!”；如果3次或者3次以内猜到该数，则提示“Lucky You!”；如果超过3次但是在N（&gt;3）次以内（包括第N次）猜到该数，则提示“Good Guess!”；如果超过N次都没有猜到，则提示“Game Over”，并结束程序。如果在到达N次之前，用户输入了一个负数，也输出“Game Over”，并结束程序。<br /></p>","<p>输入第一行中给出两个不超过100的正整数，分别是游戏机产生的随机数、以及猜测的最大次数N。最后每行给出一个用户的输入，直到出现负数为止。<br /></p>","<p>在一行中输出每次猜测相应的结果，直到输出猜对的结果或“Game Over”则结束。<br /></p>","[{""input"": ""58 4\n70\n50\n56\n58\n60\n-2\n"", ""output"": ""Too big\nToo small\nToo small\nGood Guess!\n""}]","ad2d03f556feac8e155ebab8a027d2d9","#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+	int x,n,a;
+	int count = 0;
+	scanf(""%d %d"",&x,&n);
+	while(scanf(""%d"",&a) != EOF)
+	{
+		count++;
+		if(count > n || a < 0)
+		{
+			printf(""Game Over"");
+			break;
+		}
+		
+		if(a < x)
+			printf(""Too small\n"");
+		else if(a > x)
+			printf(""Too big\n"");
+		else 
+		{
+			if(count == 1)
+				printf(""Bingo!"");
+			else if(count <= 3)
+				printf(""Lucky You!\n"");
+			else
+				printf(""Good Guess!\n"");
+			break;
+		}
+	}
+	return 0;
+}","C"
+"132","矩阵运算","<p>给定一个n×n的方阵，本题要求计算该矩阵除副对角线、最后一列和最后一行以外的所有元素之和。副对角线为从矩阵的右上角至左下角的连线。<br /></p>","<p>输入第一行给出正整数n（1&lt;n≤10）；随后n行，每行给出n个整数，其间以空格分隔。<br /></p>","<p>在一行中给出该矩阵除副对角线、最后一列和最后一行以外的所有元素之和。<br /></p>","[{""input"": ""4\n2 3 4 1\n5 6 1 1\n7 1 8 1\n1 1 1 1\n"", ""output"": ""35""}]","4c41e7b2578cb093c07c606437ee841b","#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+	int n;
+	int i=0,j=0,res=0;
+	scanf(""%d"",&n);
+	for(i=0;i<n;i++)
+	{
+		for(j=0;j<n;j++)
+		{
+			int a;
+			scanf(""%d"",&a);
+			if(i == n-1 || j == n-1 || i+j == n-1)
+				continue;
+			res += a;
+		}
+	}
+	
+	printf(""%d\n"",res);
+	
+	return 0;
+}","C"
+"133","斐波那契数列","<p>给出一个n，求斐波那契数列第n项和第n-1项两数的最大公约数和最小公倍数（n&gt;=4）</p>","<p>输入一个正整数n</p>","<p>分别输出第n项和n-1的最大公约数和最小公倍数（整数形式）。</p>","[{""input"": ""6"", ""output"": ""1 40""}]","98b4c1451473d04cec42534f780c8a67","#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+int n,m,k,t;
+int main()
+{
+    int i,j;
+    //freopen(""/home/dongyu/桌面/cpp/统计学生成绩/3.in"",""r"",stdin);
+    //freopen(""/home/dongyu/桌面/cpp/统计学生成绩/3.out"",""w"",stdout);
+    int cnt[5]={0};
+    scanf(""%d"",&n);
+    for(i=1;i<=n;i++)
+    {
+        scanf(""%d"",&m);
+        if(m>=90)cnt[0]++;
+        else if(m>=80)cnt[1]++;
+        else if(m>=70)cnt[2]++;
+        else if(m>=60)cnt[3]++;
+        else cnt[4]++;
+    }
+    for(i=0;i<5;i++)
+        printf(""%d%c"",cnt[i],i==4?'\n':' ');
+    return 0;
+}","C"
+"142","查看书籍","<p>给定n本书的名称和定价，本题要求编写程序，查找并输出其中定价最高和最低的书的名称和定价。<br /></p>","<p>输入第一行给出正整数n（&lt;10），随后给出n本书的信息。每本书在一行中给出书名，即长度不超过30的字符串，随后一行中给出正实数价格。题目保证没有同样价格的书。<br /></p>","<p>在一行中按照“价格,书名”的格式先后输出价格最高和最低的书。价格保留2位小数。<br /></p>","[{""input"": ""3\nProgramming in C\n21.5\nProgramming in VB\n18.5\nProgramming in Delphi\n25.0\n"", ""output"": ""25.00, Programming in Delphi\n18.50, Programming in VB\n""}]","7c9fe0fbbaf96a4c9cf349aed580fb62","#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    int n;
+    int min = 0;
+    int max = 0;
+    
+    scanf(""%d"",&n);
+    getchar();
+    
+	char s[20][11000];
+	double price[20];
+	
+	int i;
+	for(i=0;i<n;i++){
+	    gets(s[i]);
+	    scanf(""%lf"",&price[i]);
+	    getchar();
+	    
+	    if(price[i] < price[min])
+	        min = i;
+	    if(price[i] > price[max])
+	        max = i;
+	}
+	
+	printf(""%.2lf, %s\n"",price[max],s[max]);
+	printf(""%.2lf, %s\n"",price[min],s[min]);
+   
+   return 0;
+}","C"
+"143","字符串逆序","<p>输入一个字符串，对该字符串进行逆序，输出逆序后的字符串。<br /></p>","<p>输入在一行中给出一个不超过80个字符长度的、以回车结束的非空字符串。<br /></p>","<p>在一行中输出逆序后的字符串。<br /></p>","[{""input"": ""Hello World!\n"", ""output"": ""!dlroW olleH\n""}]","d63dbc859b938bd9f4d8430f801abb07","#include <stdio.h>
+#include<string.h>
+
+int main()
+{
+	char s[11000];
+	
+	gets(s);
+	int len = strlen(s);
+	
+	int i;
+	
+	for(i=len-1;i>=0;i--){
+	    printf(""%c"",s[i]);
+	}
+   
+   return 0;
+}","C"
+"144","输出学生成绩","<p>本题要求编写程序，根据输入学生的成绩，统计并输出学生的平均成绩、最高成绩和最低成绩。建议使用动态内存分配来实现。<br /></p>","<p>输入第一行首先给出一个正整数N，表示学生的个数。接下来一行给出N个学生的成绩，数字间以空格分隔。<br /></p>","<p>按照以下格式输出：<br /></p><p style=""text-align: left;"">average =平均成绩</p><p style=""text-align: left;"">max =最高成绩</p><p style=""text-align: left;"">min =最低成绩</p><p style=""text-align: left;"">结果均保留两位小数。</p>","[{""input"": ""3\n85 90 95\n"", ""output"": ""average = 90.00\nmax = 95.00\nmin = 85.00\n""}]","71efffb8e243457d28dddc1ee9ea9022","#include <stdio.h>
+#define INT_MAX 2147483647
+
+int main()
+{
+	int n;
+	int i=0;
+	double sum =0;
+	double min=INT_MAX;
+	double max=0;
+	scanf(""%d"",&n);
+	
+	for(i=0;i<n;i++)
+	{
+	    double num;
+	    scanf(""%lf"",&num);
+	    sum += num;
+	    
+	    if(min > num)
+	        min = num;
+	    if(max < num)
+	        max = num;
+	}
+	
+	printf(""average = %.2lf\n"",sum/n);
+	printf(""max = %.2lf\n"",max);
+	printf(""min = %.2lf\n"",min);
+   
+   return 0;
+}","C"
+"145","统计单词个数","<p>本题目要求编写程序统计一行字符中单词的个数。所谓“单词”是指连续不含空格的字符串，各单词之间用空格分隔，空格数可以是多个。<br /></p>","<p>输入给出一行字符。<br /></p>","<p>在一行中输出单词个数。<br /></p>","[{""input"": ""Let's go to room 209.\n"", ""output"": ""5\n""}]","6d4a91599de2b88d16f84e3300d93599","#include <stdio.h>
+
+int main()
+{
+	char s[11000];
+	int count=0;
+	int i=0,j=0;
+	gets(s);
+	for(i=0;s[i] != '\0';){
+	    if(s[i] == ' '){
+	        i++;
+	        continue;
+	    }
+	    for(j=i+1;;j++){
+	        if(s[j] == ' ' || s[j] == '\0'){
+	            //printf(""%c\n"",s[j-1]);
+	            count++;
+	            i = j+1;
+	            break;
+	        }
+	    }
+	    if(s[j] == '\0')
+	        break;
+	}
+	printf(""%d\n"",count);
+   
+   return 0;
+}","C"
+"146","人名统计","<p>给定若干行只由英文字母组成的人名，可能会有重复，试输出出现次数最多人名出现的次数和出现次数最少人名出现的次数。<br /></p>","<p>若干行英文字母组成的字符串，数据保证不超过1000行，每行字符串长度不超过10。<br /></p><p style=""text-align: left;"">最后一行以一个’#’(不包括引号)结束。</p>","<p>一行两个整数分别表示最多次数和最少次数。<br /></p>","[{""input"": ""Bob\nAlice\nPetr\nBob\n#\n"", ""output"": ""2 1\n""}]","e218c70ac31cbe2b00fce4550398e4d5","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+int n,m,k,t;
+char a[1010][11];
+char str[11];
+int cmp(char *a,char *b)
+{
+    int la = strlen(a);
+    int lb = strlen(b);
+    int i,j;
+    for(i=0,j=0;i<la&&j<lb;i++,j++)
+    {
+        if(a[i]!=b[i])
+        {
+            if(a[i]<b[i])
+                return 1;
+            return 2;
+        }
+    }
+    if(la==lb)return 0;
+    if(la<lb)return 1;
+    return 2;
+}
+int main()
+{
+    int i,j;
+    int cnt=0;
+    while(~scanf(""%s"",str))
+    {
+        if(str[0]=='#')break;
+        int len=strlen(str);
+        assert(len<=10);
+        ++cnt;
+        strcpy(a[cnt],str);
+    }
+    assert(cnt<=1000);
+    int ma=0,mi=1e9;
+    for(i=1;i<=cnt;i++)
+    {
+        int now=1;
+        for(j=1;j<=cnt;j++)
+        {
+            if(i==j)continue;
+            if(cmp(a[i],a[j])==0)
+            {
+                ++now;
+            }
+        }
+        if(now>ma)ma=now;
+        if(now<mi)mi=now;
+    }
+    printf(""%d %d\n"",ma,mi);
+    return 0;
+}","C"
+"147","时间换算","<p>本题要求编写程序，以hh:mm:ss的格式输出某给定时间再过n秒后的时间值（超过23:59:59就从0点开始计时）。<br /></p>","<p>输入在第一行中以hh:mm:ss的格式给出起始时间，第二行给出整秒数n（&lt;60）。<br /></p>","<p>输出在一行中给出hh:mm:ss格式的结果时间。<br /></p>","[{""input"": ""11:59:40\n30\n"", ""output"": ""12:00:10\n""}]","7f165f8b363f0c07a5350c9ea6b8b6e2","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+int n,m,k,t;
+int main()
+{
+    int i,j;
+    int a,b,c,d;
+    scanf(""%2d:%2d:%2d"",&a,&b,&c);
+    assert(a>=0&&a<24);
+    assert(b>=0&&b<60);
+    assert(c>=0&&c<60);
+    scanf(""%d"",&d);
+    assert(d<60);
+    int cnt = a*3600+b*60+c+d;
+    cnt %= 24*3600;
+    a = cnt/3600;
+    b = cnt%3600/60;
+    c = cnt%60;
+    printf(""%02d:%02d:%02d\n"",a,b,c);
+    return 0;
+}","C"
+"148","引爆炸弹","<p>给定一个n*m大小的矩阵，矩阵中每个值分别为0、1、2中的一个数。数的含义如下：0表示是一块空地；1表示炸弹，炸弹引爆时会将炸弹所在行、所在列都波及，炸弹引爆会产生连锁反应；2表示墙，会阻挡炸弹在该点及之后方向上的波及。每次引爆1个炸弹付出的代价为1，试求出使得矩阵中所有炸弹都被引爆所需要的最小代价。</p>","<p>第一行输入两个整数n和m（n*m&lt;=10）。<br /></p><p style=""text-align: left;"">接下来n行每行m个整数，每个整数的取值为0或1或2，整数之间以空格分隔。</p>","<p>一行一个整数表示最小的代价。<br /></p>","[{""input"": ""3 3\n0 1 1\n2 2 2\n1 1 0\n"", ""output"": ""2\n""}]","15af5ceb3c7367aaa3f1f24b512d9f36","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+int n,m,k,t;
+int a[110][110];
+int vis[110][110];
+int valid(int x,int y)
+{
+    return x>=1&&x<=n&&y>=1&&y<=m && vis[x][y]==0 && a[x][y]!=2;
+}
+void fire(int x,int y,int state)
+{
+    vis[x][y]=1;
+    if(state==0)
+    {
+        if(valid(x-1,y))
+        {
+            fire(x-1,y,a[x-1][y]==1?0:1);
+        }
+        if(valid(x+1,y))
+        {
+            fire(x+1,y,a[x+1][y]==1?0:2);
+        }
+        if(valid(x,y-1))
+        {
+            fire(x,y-1,a[x][y-1]==1?0:3);
+        }
+        if(valid(x,y+1))
+        {
+            fire(x,y+1,a[x][y+1]==1?0:4);
+        }
+    }
+    else if(state==1)
+    {
+        if(valid(x-1,y))
+        {
+            fire(x-1,y,a[x-1][y]==1?0:1);
+        }
+    }
+    else if(state==2)
+    {
+        if(valid(x+1,y))
+        {
+            fire(x+1,y,a[x+1][y]==1?0:2);
+        }
+    }
+    else if(state==3)
+    {
+        if(valid(x,y-1))
+        {
+            fire(x,y-1,a[x][y-1]==1?0:3);
+        }
+    }
+    else
+    {
+        assert(state==4);
+        if(valid(x,y+1))
+        {
+            fire(x,y+1,a[x][y+1]==1?0:4);
+        }
+    }
+}
+int main()
+{
+    int i,j;
+    scanf(""%d%d"",&n,&m);
+    assert(n<=100);
+    assert(m<=100);
+    for(i=1;i<=n;i++)
+        for(j=1;j<=m;j++)
+        {
+            scanf(""%d"",&a[i][j]);
+            assert(a[i][j]>=0 && a[i][j]<=2);
+        }
+    int ret=0;
+    for(i=1;i<=n;i++)
+    {
+        for(j=1;j<=m;j++)
+        {
+            if(!vis[i][j]&&a[i][j]==1)
+            {
+                ++ret;
+                fire(i,j,0);
+            }
+        }
+    }
+    printf(""%d\n"",ret);
+    return 0;
+}","C"
+"149","字符串转换成十进制整数","<p>输入一个以#结束的字符串，本题要求滤去所有的非十六进制字符（不分大小写），组成一个新的表示十六进制数字的字符串，然后将其转换为十进制数后输出。如果在第一个十六进制字符之前存在字符“-”，则代表该数是负数。<br /></p>","<p>输入在一行中给出一个以#结束的非空字符串。<br /></p>","<p>在一行中输出转换后的十进制数。题目保证输出在长整型范围内。<br /></p>","[{""input"": ""+-P-xf4+-1!#\n"", ""output"": ""-3905\n""}]","1f0f2f9bb3b3f806fdfe6d2197c14773","#include <stdio.h>
+#include <string.h>
+int n,m,k,t;
+char a[110];
+int main()
+{
+    int i,j;
+    scanf(""%s"",a);
+    int len=strlen(a);
+    int flag=1;
+    long long ret=0;
+    for(i=0;i<len;i++)
+    {
+        if(a[i]=='-'&&ret==0)
+        {
+            flag=-1;
+        }
+        else if(a[i]>='0'&&a[i]<='9')
+        {
+            ret=ret*16+a[i]-'0';
+        }
+        else if(a[i]>='A'&&a[i]<='F')
+        {
+            ret=ret*16+a[i]-'A'+10;
+        }
+        else if(a[i]>='a'&&a[i]<='f')
+        {
+            ret=ret*16+a[i]-'a'+10;
+        }
+    }
+    printf(""%lld\n"",ret*flag);
+    return 0;
+}","C"
+"166","划拳","<p>划拳是古老中国酒文化的一个有趣的组成部分。酒桌上两人划拳的方法为：每人口中喊出一个数字，同时用手比划出一个数字。如果谁比划出的数字正好等于两人喊出的数字之和，谁就输了，输家罚一杯酒。两人同赢或两人同输则继续下一轮，直到唯一的赢家出现。</p><p>下面给出甲、乙两人的酒量（最多能喝多少杯不倒）和划拳记录，请你判断两个人谁先倒。</p>","<p>输入第一行先后给出甲、乙两人的酒量（不超过100的非负整数），以空格分隔。下一行给出一个正整数<code>N</code>（≤100），随后<code>N</code>行，每行给出一轮划拳的记录，格式为：<br /></p><pre><code>甲喊 甲划 乙喊 乙划<span></span></code></pre><p>其中<code>喊</code>是喊出的数字，<code>划</code>是划出的数字，均为不超过100的正整数（两只手一起划）。</p>","<p>在第一行中输出先倒下的那个人：</p><p><code>A</code>代表甲，<code>B</code>代表乙。</p><p>第二行中输出没倒的那个人喝了多少杯。题目保证有一个人倒下。注意程序处理到有人倒下就终止，后面的数据不必处理。</p>","[{""input"": ""1 1\n6\n8 10 9 12\n5 10 5 10\n3 8 5 12\n12 18 1 13\n4 16 12 15\n15 1 1 16\n"", ""output"": ""A\n1\n""}]","c6bd28f54ac6680187cc8f0e0540ef73","#include<stdio.h>
+
+int main()
+{
+	int ad,bd;
+	int an,bn;
+	an=bn=0;
+	scanf(""%d %d"",&ad,&bd);
+	int n;
+	scanf(""%d"",&n);
+    int i;
+	for(i=0;i<n;i++)
+	{
+		int ahan,ahua,bhan,bhua;
+        scanf(""%d %d %d %d"",&ahan,&ahua,&bhan,&bhua);
+		
+		int han = ahan+bhan;
+		if(ahua == han && bhua != han)
+		{
+			an++;
+			if(an>ad)
+			{
+				printf(""A\n%d"",bn);
+				break;
+			}
+		}
+		if(ahua != han && bhua == han)
+		{
+			bn++;
+			if(bn>bd)
+			{
+				printf(""B\n%d"",an);
+				break;
+			}
+		}
+	}
+	return 0;
+}","C"
+"167","计算工资","<p>某公司员工的工资计算方法如下：一周内工作时间不超过40小时，按正常工作时间计酬；超出40小时的工作时间部分，按正常工作时间报酬的1.5倍计酬。员工按进公司时间分为新职工和老职工，进公司不少于5年的员工为老职工，5年以下的为新职工。新职工的正常工资为30元/小时，老职工的正常工资为50元/小时。请按该计酬方式计算员工的工资。<br /></p>","<p>输入在一行中给出2个正整数，分别为某员工入职年数和周工作时间，其间以空格分隔。</p>","<p>在一行输出该员工的周薪，精确到小数点后2位。</p>","[{""input"": ""5 40\n"", ""output"": ""2000.00\n""}, {""input"": ""3 50\n"", ""output"": ""1650.00\n""}]","5d56c74035be7ad35e4d575c5b577856","#include <stdio.h>
+
+int main()
+{
+  int a,b;
+  scanf(""%d %d"",&a,&b);
+  double salary;
+  double res = 0;
+  if(a >= 5)
+    salary = 50;
+  else 
+    salary = 30;
+
+  
+  if(b <= 40)
+    res = salary * b;
+  else if(b >40)
+    res = (b - 40) * (1.5 * salary) + 40 * salary;
+  
+  printf(""%.2lf\n"",res);
+  
+  return 0;
+}","C"
+"168","新的A+B","<p>题的目标很简单，就是求两个正整数A和B的和，其中A和B都在区间[1,1000]。稍微有点麻烦的是，输入并不保证是两个正整数。<br /></p>","<p>输入在一行给出A和B，其间以空格分开。问题是A和B不一定是满足要求的正整数，有时候可能是超出范围的数字、负数、带小数点的实数、甚至是一堆乱码。</p><p>注意：我们把输入中出现的第1个空格认为是A和B的分隔。题目保证至少存在一个空格，并且B不是一个空字符串。</p>","<p>如果输入的确是两个正整数，则按格式A + B = 和输出。如果某个输入不合要求，则在相应位置输出?，显然此时和也是?。</p>","[{""input"": ""123 456"", ""output"": ""123 + 456 = 579\n""}, {""input"": ""22. 18\n"", ""output"": ""? + 18 = ?\n""}, {""input"": ""-100 blabla bla...33\n"", ""output"": ""? + ? = ?\n""}]","afaa8e8cfdeaad5d0f8f7e8038df0569","#include<stdio.h>
+#include<string.h>
+//using namespace std;
+char s[110];
+int a,b;
+int flag1,flag2;
+int fun(char a)
+{
+	int num = a-'0';
+	if(0 <= num && 9 >= num)
+		return 0;
+	else
+		return 1;
+}
+int main()
+{
+	//getline(cin,s);
+	gets(s);
+	int i,k;
+	for(i=0;s[i] !=' ';i++)
+	{
+		if(fun(s[i]))
+		{
+			flag1 = 1;
+		}
+		a = a*10+(s[i]-'0');
+	}
+	for(k=i+1;s[k]!='\0';k++)
+	{
+		if(fun(s[k]))
+		{
+			flag2 = 1;
+			break;
+		}
+		b = b*10+(s[k]-'0');
+	}
+	
+	if(a<1 || a>1000)
+		flag1 = 1;
+	if(b<1 || b>1000)
+		flag2 = 1;
+	
+	if(flag1 && flag2)
+		printf(""? + ? = ?\n"");
+	else if(flag1)
+		printf(""? + %d = ?\n"",b);
+	else if(flag2)
+		printf(""%d + ? = ?\n"",a);
+	else
+	{
+		printf(""%d + %d = %d\n"",a,b,a+b);
+	}
+	
+	return 0;
+}","C"
+"169","看电视","<p>暑假开始了，有很多电视剧和综艺节目开播了。你有很多电视剧和节目都特别想看，但是它们的时间可能会有冲突，所以你想尽可能多看一些电视剧和节目。假设你已经知道了所有你喜欢看的电视节目的转播时间表，你会合理安排吗？（目标是能看尽量多的完整节目）</p>","<p>输入数据包含多个测试实例，每个测试实例的第一行只有一个整数n(n&lt;=100)，表示你喜欢看的节目的总数，然后是n行数据，每行包括两个数据Ti_s,Ti_e (1&lt;=i&lt;=n)，分别表示第i个节目的开始和结束时间，为了简化问题，每个时间都用一个正整数表示。n=0表示输入结束，不做处理。</p>","<p>对于每个测试实例，输出能完整看到的电视节目的个数，每个测试实例的输出占一行。</p>","[{""input"": ""12\n1 3\n3 4\n0 7\n3 8\n15 19\n15 20\n10 15\n8 18\n6 12\n5 10\n4 14\n2 9\n0\n"", ""output"": ""5""}]","38526fa910986214f46991c8010e46a7","#include<stdio.h>
+#include<string.h>
+
+typedef struct
+{
+	int st,en;
+}Node;
+Node tv[110];
+
+int main()
+{
+	int n;
+	while(scanf(""%d"",&n) != EOF)
+	{
+		if(n == 0)
+			break;
+		int i,j;
+		for(i=0;i<n;i++)
+			scanf(""%d %d"",&tv[i].st,&tv[i].en);
+		
+        for(i=0;i<n;i++){
+            for(j=i+1;j<n;j++){
+                if(tv[i].en > tv[j].en){
+                    //swap(tv[i],tv[j]);
+                    Node tmp = tv[j];
+                    tv[j] = tv[i];
+                    tv[i] = tmp;
+                }
+            }
+        }
+
+		//sort(tv,tv+n,cmp);
+		
+		int res=1;
+		int now=tv[0].en;
+		
+		for(i=1;i<n;i++)
+		{
+			if(tv[i].st >= now)
+			{
+				now = tv[i].en;
+				res++;
+			}
+		}
+		
+		printf(""%d\n"",res);
+	}
+	return 0;
+}","C"
+"170","吃西瓜","<p>小华买了n个西瓜，第i个西瓜的重量为wi，并且没有两个西瓜的重量相同。小华在吃西瓜之前想把西瓜的重量从小到大排序，并且他会问你m个问题，第i个问题告诉你一个数qi，你需要回答出重量为qi的西瓜在排完序后在第几个位置，保证重量为qi的西瓜一定能找到。</p>","<p>第1行一个整数n。（1&lt;=n&lt;=1000）</p><p>接下来一行n个整数wi。(1&lt;=wi&lt;=100000)</p><p>第3行一个整数m。(1&lt;=m&lt;=1000)</p><p>接下来m行每行一个询问qi。(1&lt;=qi&lt;=100000)</p>","<p>对于每行输入，输出一行。</p>","[{""input"": ""5\n10 4 7 6 1\n5\n1\n4\n7\n6\n10\n"", ""output"": ""1\n2\n4\n3\n5\n""}]","b96afda4ea943aa1a8d95a0125ac42a6","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+int n,m,k,t;
+int a[1010],b[100010];
+int main()
+{
+    int i,j;
+    scanf(""%d"",&n);
+    assert(n>=1 && n<=1000);
+    for(i=1;i<=n;i++)
+    {
+        scanf(""%d"",&a[i]);
+        assert(a[i]>=1 && a[i]<=100000);
+    }
+    for(i=1;i<=n;i++)
+    {
+        for(j=i;j<=n;j++)
+        {
+            if(a[i]>a[j])
+            {
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+    for(i=1;i<n;i++)
+    {
+        assert(a[i]<a[i+1]);
+    }
+    for(i=1;i<=n;i++)b[a[i]]=i;
+    scanf(""%d"",&m);
+    assert(m>=1 && m<=1000);
+    while(m--)
+    {
+        scanf(""%d"",&j);
+        assert(j>=1 && j<=100000);
+        assert(b[j]>=1 && b[j]<=n);
+        printf(""%d\n"",b[j]);
+    }
+    return 0;
+}","C"
+"171","链表操作","<p>给定一个起始长度为n的单链表head-&gt;a[1]-&gt;a[2]-&gt;…-&gt;a[n]（head为空头节点），有一个p指针初始指向head。现在有Q次操作，每次操作为以下两种中的一种：1.如果p指针有下一个节点，则跳转到下一个节点；2.在p指针节点后插入一个值为val的节点。<br /></p><p style=""text-align: left;"">Q次操作后请输出当前的单链表。</p>","<p>第一行一个整数n。（1&lt;=n&lt;=100000）</p><p>第二行有n个正整数表示单链表。</p><p>第三行一个整数Q。（1&lt;=q&lt;=100000）</p><p>接下来Q行，每行先输入一个值x表示操作编号：x=1，表示操作1；x=2，接下来输入一个值val。</p>","<p>输出一行，每个整数后空一格。</p>","[{""input"": ""5\n1 2 3 4 5\n6\n2 10\n1\n1\n1\n1\n2 11\n"", ""output"": ""10 1 2 3 11 4 5 \n""}]","4906ff64b5d2bf89aceab7568185b65f","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+int n,m,k,t;
+int main()
+{
+    int i,j;
+    scanf(""%d"",&n);
+    assert(n%2 == 1);
+    assert(n>=1 && n<=101);
+    int cur=1;
+    for(i=n/2;i>=0;i--)
+    {
+        for(j=1;j<=i;j++)printf("" "");
+        for(j=1;j<=cur*2-1;j++)printf(""*"");
+        printf(""\n"");
+        cur++;
+    }
+    return 0;
+}","C"
+"172","合并数组","<p>给定两个有序数组，第一个增序，第二个降序，输出两个数组合并后的增序数组。</p>","<p>第一行两个整数n和m。（1&lt;=n&lt;=100000,1&lt;=m&lt;=100000）</p><p>第二行n个整数ai。（1&lt;=a[i]&lt;=1e9,a[i]&lt;=a[i+1]）</p><p>第三行m个整数bi。（1&lt;=b[i]&lt;=1e9,b[i]&gt;=b[i+1]）</p>","<p>输出一行，表示合并后的增序数组。</p>","[{""input"": ""5 5\n1 2 2 3 3\n5 4 3 2 1\n"", ""output"": ""1 1 2 2 2 3 3 3 4 5\n""}]","aec899b2ec1f1c40fb3fa22548e84640","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+int n,m,k,t;
+int a[100010],b[100010];
+int ret[200010];
+int main()
+{
+    int i,j;
+    scanf(""%d%d"",&n,&m);
+    assert(n>=1 && n<=100000);
+    assert(m>=1 && m<=100000);
+    for(i=1;i<=n;i++)
+    {
+        scanf(""%d"",&a[i]);
+        if(i>1)assert(a[i]>=a[i-1]);
+    }
+    for(i=1;i<=m;i++)
+    {
+        scanf(""%d"",&b[i]);
+        if(i>1)assert(b[i]<=b[i-1]);
+    }
+    for(i=1,j=m;i<j;i++,j--)
+    {
+        int temp=b[i];
+        b[i]=b[j];
+        b[j]=temp;
+    }
+    int p1=1,p2=1,cnt=0;
+    while(p1<=n || p2<=m)
+    {
+        if(p2>m || (p1<=n && a[p1]<=b[p2]))
+        {
+            ret[++cnt]=a[p1];
+            p1++;
+        }
+        else
+        {
+            ret[++cnt]=b[p2];
+            p2++;
+        }
+    }
+    assert(cnt==n+m);
+    for(i=1;i<cnt;i++)
+        assert(ret[i]<=ret[i+1]);
+    for(i=1;i<=cnt;i++)
+        printf(""%d%c"",ret[i],i==cnt?'\n':' ');
+    return 0;
+}","C"
+"173","十一进制","<p>传说火星人说火星语，这个自然我们听不懂。不过听说火星人计数采用十一进制(0,1,2,3,4,5,6,7,8,9,A)，请你输出十进制数转化为十一进制后的数。</p>","<p>若干十进制数n，一行一个，读到文件尾。(0&lt;=n&lt;=100000)</p>","<p>对于每行输入，输出一行。</p>","[{""input"": ""32\n55\n1\n"", ""output"": ""2A\n50\n1\n""}]","e1f65374762e3ece7e5127947a02cef1","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+int n,m,k,t;
+int a[1010],tail;
+int main()
+{
+    int i,j;
+    while(~scanf(""%d"",&n))
+    {
+        assert(n>=0 && n<=100000);
+        if(!n)
+        {
+            puts(""0"");
+            continue;
+        }
+        tail=0;
+        while(n)
+        {
+            a[++tail]=n%11;
+            n/=11;
+        }
+        for(i=tail;i>=1;i--)
+        {
+            if(a[i]==10)printf(""A"");
+            else printf(""%d"",a[i]);
+        }
+        printf(""\n"");
+    }
+    return 0;
+}","C"
+"182","宴会排座位","<p>布置宴席最微妙的事情，就是给前来参宴的各位宾客安排座位。无论如何，总不能把两个死对头排到同一张宴会桌旁！这个艰巨任务现在就交给你，对任何一对客人，请编写程序告诉主人他们是否能被安排同席。</p>","<p>输入第一行给出3个正整数：N（≤100），即前来参宴的宾客总人数，则这些人从1到N编号；M为已知两两宾客之间的关系数；K为查询的条数。随后M行，每行给出一对宾客之间的关系，格式为：宾客1 宾客2 关系，其中关系为1表示是朋友，-1表示是死对头。注意两个人不可能既是朋友又是敌人。最后K行，每行给出一对需要查询的宾客编号。</p><p>这里假设朋友的朋友也是朋友。但敌人的敌人并不一定就是朋友，朋友的敌人也不一定是敌人。只有单纯直接的敌对关系才是绝对不能同席的。</p>","<p>对每个查询输出一行结果：</p><p>如果两位宾客之间是朋友，且没有敌对关系，则输出No problem；如果他们之间并不是朋友，但也不敌对，则输出OK；如果他们之间有敌对，然而也有共同的朋友，则输出OK but...；如果他们之间只有敌对关系，则输出No way。</p>","[{""input"": ""7 8 4\n5 6 1\n2 7 -1\n1 3 1\n3 4 1\n6 7 -1\n1 2 1\n1 4 1\n2 3 -1\n3 4\n5 7\n2 3\n7 2\n"", ""output"": ""No problem\nOK\nOK but...\nNo way\n""}]","22cd6a31e427eb385e8aec57f977dbf1","#include<stdio.h>
+
+int di[110][110];
+int friends[110][110];
+int main()
+{
+	//freopen(""4.in"",""r"",stdin);
+    //freopen(""4.out"",""w"",stdout);
+
+	int i,j,l;
+	int n,m,k;
+	int a,b,c;
+	scanf(""%d%d%d"",&n,&m,&k);
+	
+	for(int i=0;i<m;i++)
+	{
+		scanf(""%d%d%d"",&a,&b,&c);
+		if(c == 1)
+			friends[a][b] = friends[b][a] = 1;
+		else
+			di[a][b] = di[b][a] = 1;
+	}
+	
+	for(i=1;i<=n;i++)
+	{
+		for(j=1;j<=n;j++)
+		{
+			for(l=1;l<=n;l++)
+			{
+				friends[j][l] = friends[l][j] = friends[j][l] || (friends[j][i] && friends[i][l]);
+			}
+		}
+	}
+	
+	for(i=0;i<k;i++)
+	{
+		scanf(""%d%d"",&a,&b);
+		if(friends[a][b] == 1)
+			printf(""%s\n"",di[a][b] == 0 ? ""No problem"": ""OK but..."");
+		else
+			printf(""%s\n"",di[a][b] == 1 ? ""No way"" : ""OK"");
+	}
+	
+	return 0;
+}","C"
+"183","链表操作2","<p>给定n次操作，请你使用单链表来实现。初始有一个空链表，每次操作给定一个整数a[i]，如果链表中已有该数，请将该数的指针节点插到单链表的末尾，如果没有则在单链表的末尾新插入一个值为a[i]的指针节点，n次操作后请输出该单链表。</p>","<p>第一行一个整数n。(1&lt;=n&lt;=1000)</p><p>接下来n个整数，表示该数组a[1..n]。（1&lt;=a[i]&lt;=1000）</p>","<p>输出若干整数，表示最终的单链表。</p>","[{""input"": ""5\n1 2 1 2 1\n"", ""output"": ""2 1\n""}, {""input"": ""5\n1 1 1 1 1\n"", ""output"": ""1\n""}]","8e41ea34ee8c1aa3b53de3e94ae069d4","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+#include <stdlib.h>
+int n,m,k,t;
+struct node
+{
+    int val;
+    struct node* next;
+};
+int main()
+{
+    int i,j;
+    struct node* head = (struct node*)malloc(sizeof(struct node));
+    head->next=NULL;
+    struct node* tail = head;
+    scanf(""%d"",&n);
+    assert(n<=1000);
+    while(n--)
+    {
+        scanf(""%d"",&j);
+        assert(j<=1000);
+        struct node* now = head;
+        int flag=0;
+        while(now->next)
+        {
+            if(now->next->val == j)
+            {
+                tail->next=now->next;
+                now->next=now->next->next;
+                tail=tail->next;
+                tail->next=NULL;
+                flag=1;
+                break;
+            }
+            now=now->next;
+        }
+        if(!flag)
+        {
+            now = (struct node*)malloc(sizeof(struct node));
+            now->val=j;
+            now->next=NULL;
+            tail->next=now;
+            tail=now;
+        }
+    }
+    while(head->next)
+    {
+        head=head->next;
+        printf(""%d "",head->val);
+    }
+    printf(""\n"");
+    return 0;
+}","C"
+"184","最大子串和","<p>给出一个长度为n的数组，你需要找出一个子串（注意子串在数组中是连续的一段），并且该子串的和是最大的，最后你只需要输出这个最大的子串和即可。</p>","<p>第一行一个整数n。(1&lt;=n&lt;=100000)</p><p>接下来一个n个整数，表示该数组a[1..n]。（-10000&lt;=a[i]&lt;=10000）</p>","<p>输出一个整数，表示最大的子串和。</p>","[{""input"": ""5\n1 2 3 4 5\n"", ""output"": ""15\n""}, {""input"": ""5\n-1 -2 -3 -4 -5\n"", ""output"": ""-1\n""}]","709f77d2230599560dba600e76132d16","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+#include <stdlib.h>
+int n,m,k,t;
+int main()
+{
+    int i,j;
+    scanf(""%d"",&n);
+    assert(n<=100000);
+    int ret=-1e9,now=0;
+    for(i=1;i<=n;i++)
+    {
+        scanf(""%d"",&j);
+        assert(j>=-10000 && j<=10000);
+        if(now<0)now=0;
+        now+=j;
+        if(ret<now)ret=now;
+    }
+    printf(""%d\n"",ret);
+    return 0;
+}","C"
+"188","求整数均值","<p>输入4个整数，计算并输出这些整数的和与平均值，其中平均值精确到小数点后1位，试编写相应程序<br /></p>","<p>输入4个整数。<br /></p>","<p>计算并输出这些整数的和与平均值（float形式），其中平均值精确到小数点后1位。<br /></p>","[{""input"": ""1 2 3 4"", ""output"": ""10 2.5""}]","f6be62e75a4bb929ac1026f6bece341a","#include<stdio.h>
+#include<stdlib.h>
+int main(){
+  int a,b,c,d,sum=0;
+  float ave=0;
+  
+  scanf(""%d%d%d%d"",&a,&b,&c,&d);
+  sum=a+b+c+d;
+  ave=(float)sum/4;
+  
+  printf(""%d %.1lf"",sum,ave);
+  
+  return 0;
+}","C"
+"189","阶梯电价","<p>为提倡居民节约用电，某省电力公司执行“阶梯电价”，安装一户一表的居民用户电价分为两个“阶梯”：月用电量50千瓦时（含50千瓦时）以内的，电价为0.53元/千瓦时；超过50千瓦时的，超出部分的用电量电价上调0.05元/千瓦时。输入用户的月用电量（千瓦时），计算并输出改用户应支付的电费（元）。试着编写相应程序。</p>","<p>输入用电量的整数形式。</p>","<p>输出电费，用float形式。</p>","[{""input"": ""50"", ""output"": ""26.500000""}]","35f34846edf4672f60a51b6b8b277a50","#include<stdio.h>
+
+int main(){
+  int n;
+  float sum =0;
+  scanf(""%d"",&n);
+  
+
+  if (n <= 50){			
+    sum = 0.53*n;
+  }
+  else{
+    sum = 50*0.53+0.58*(n-50);
+  }
+  
+  printf(""%lf"",sum);
+  
+  return 0;
+  
+}","C"
+"190","序列求和","<p>输入两个正整数m和n(0&lt;m&lt;=n),求和：   i^2+1/i   (i 从 m 到 n)，保留最后6位小数，是编写相应的程序。</p>","<p>输入两个整数分别对应m和n。</p>","<p>输出用double形式。计算公式：i^2+1/i，i 从 m到n的和。</p>","[{""input"": ""1 2"", ""output"": ""6.500000""}]","cc10259f61a007172eae57c2579ea900","#include<stdio.h>
+
+int main(){
+  int m,n;
+  scanf(""%d%d"",&m,&n);
+  double res =0;
+  for(int i=m;i<=n;i++){
+    res+=((double)i*i+(double)1/i);
+  }
+  printf(""%f"",res);
+  
+  return 0;
+}","C"
+"191","求交错序列前n项的和","<p>输入一个正整数n，计算交错序列1-2/3+3/5-4/7+5/9-6/11+……的前n项之和，试编写相应程序。</p>","<p>输入一个整数形式n</p>","<p>输出数值为double形式，最后保留小数点后六位。</p>","[{""input"": ""56"", ""output"": ""0.390467""}]","48764080d3212f9d640b2090fbe9b695","#include<stdio.h>
+
+int main(){
+  int n;
+  double sum=0;
+  
+  scanf(""%d"",&n);
+  double res=0;
+  
+  for (int i=1;i<=n;i++){
+	if(i%2==1){
+		sum+=(double)i/(2*i-1);
+	}
+	else{
+		sum-=(double)i/(2*i-1);
+	}
+  }
+  
+  printf(""%f"",sum);
+  
+  return 0;
+  
+}","C"
+"192","平方根求和","<p>输入一个正整数n，计算1+\sqrt(2)+\sqrt(3)+……+\sqrt(n)的值（保留2位小数）。可能包含头文件math.h，并调用sqrt()函数求平方根。是编写相应程序。</p>","<p>输入一个整数n。</p>","<p>输出一个保留两位小数的求和值。</p>","[{""input"": ""4561"", ""output"": ""205385.52""}]","eec5d1fba2519370fab0e08cbf1d906f","#include <stdio.h>
+
+int main(){
+  int n;
+  double sum=0;
+  
+  scanf(""%d"",&n);
+  for (int i=1;i<=n;i++){
+    sum+=sqrt(i);
+  }
+  printf(""%.2f"",sum);
+  
+  return 0;
+}","C"
+"193","求给定序列前n项的和（1!+2!+3!+……+n!）","<p>输入一个正整数n，求e=1!+2!+3!+……+n!，要求定义调用函数fact(n) 计算n!，函数类型是double。试编写相应的程序。</p>","<p>输入一个整数n。</p>","<p>输出最后阶乘求和的值，用double形式，不保留小数点。</p>","[{""input"": ""12"", ""output"": ""522956313""}]","ded0d7c9e29b3bd8e18e71a380c9b991","#include<stdio.h>
+
+double fact(int n){
+  double res;
+  if (n==1||n==0){
+    res=1;
+  }
+  else {
+	res=n*fact(n-1);
+  }
+  return res;
+}
+
+int main(){
+  double sum;
+  int n;
+  scanf(""%d"",&n);
+  
+  for(int i=1;i<=n;i++){
+    sum+=fact(i); 
+  }
+  
+  printf(""%.0f"",sum);
+  
+  return 0;
+}","C"
+"194","比较大小","<p>输入3个整数，按照从小到大的顺序输出。试着编写相应的程序。</p>","<p>输入三个整数。</p>","<p>按照从小到大形式输出</p>","[{""input"": ""3 2 1"", ""output"": ""1 2 3""}]","52d7d6abc8bbc094e5761720cf4b9680","#include<stdio.h>
+
+int main(){
+  int a,b,c,temp=0;
+  
+  scanf(""%d%d%d"",&a,&b,&c);
+  
+  if(a>b){
+    temp = a;
+    a = b;
+    b = temp;
+  }
+  if(b>c){
+    temp = c;
+    c = b;
+    b = temp;
+  }
+  if(a>b){
+    temp = a;
+    a=b;
+    b = temp;
+  }
+  
+  printf(""%d %d %d"",a,b,c);
+}","C"
+"195","高速公路超速处罚","<p>按照规定，在高速公路上行驶的机动车，超出本车道限速的10%则处200元处罚；若超出50%，就要吊销驾驶证。请编写程序根据车速和限速自动判别对该机动车的处理。</p>","<p>输入n和m分别对应，机动车速和本车道限速。</p>","<p>输出出发结果，正常行驶：normal，超出（或等于）10%低于50%：200，超出（或等于）50%：revoke。</p>","[{""input"": ""110 100 "", ""output"": ""200""}, {""input"": ""100 100"", ""output"": ""normal""}, {""input"": ""150 100"", ""output"": ""revoke""}]","ad1e0b83af8c0bb0938fb2744c5818f8","#include<stdio.h>
+
+int main(){
+  int n,m,up,down;
+  int cost=200;
+  scanf(""%d%d"",&n,&m);
+  
+  up=m*1.5;
+  down=m*1.1;
+  if(n<down){
+    printf(""normal"");
+  }
+  else if(n>=down&&n<up){
+    printf(""%d"",cost);
+  }
+  else{
+    printf(""revoke"");
+  }
+  return 0;
+}","C"
+"196","符号函数","<p style=""text-align: left;"">本题要求实现符号函数sign(x)。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int sign( int x );</p><p style=""text-align: left;"">其中x是用户传入的整型参数。符号函数的定义为：若x大于0，sign(x) = 1；若x等于0，sign(x) = 0；否则，sign(x)=−1。</p>","<p>一个整数x。<br /></p>","<p>sign（x）的值<br /></p>","[{""input"": ""10"", ""output"": ""1""}]","c1727506ac5c7eaea401a794341d5930","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+#include <stdlib.h>
+int n,m,k,t;
+int sign(int x)
+{
+    return x>0?1:(x==0?0:-1);
+}
+int main()
+{
+    int i,j;
+    scanf(""%d"",&n);
+    printf(""%d\n"",sign(n));
+    return 0;
+}","C"
+"197","使用函数求奇数和","<p style=""text-align: left;"">本题要求实现一个函数，计算N个整数中所有奇数的和，同时实现一个判断奇偶性的函数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int even( int n );</p><p style=""text-align: left;"">int OddSum( int List[], int N );</p><p style=""text-align: left;"">其中函数even将根据用户传入的参数n的奇偶性返回相应值：当n为偶数时返回1，否则返回0。函数OddSum负责计算并返回传入的N个整数List[]中所有奇数的和。</p>","<p style=""text-align: left;"">第一行一个整数n。</p><p style=""text-align: left;"">接下来一行是n个整数的序列。</p>","<p>一个整数，表示奇数和。<br /></p>","[{""input"": ""6\n2 -3 7 88 0 15\n"", ""output"": ""19""}]","5a068e6bf5b25873e3d121b77b64defb","#include<stdio.h>
+int n,m,k,t;
+int a[110];
+int even(int n)
+{
+    return ~n&1;
+}
+int OddSum(int List[],int N)
+{
+    int sum=0,i;
+    for(i=1;i<=N;i++)
+    {
+        if(!even(List[i]))
+            sum+=List[i];
+    }
+    return sum;
+}
+int main()
+{
+    int i,j;
+    scanf(""%d"",&n);
+    for(i=1;i<=n;i++)
+        scanf(""%d"",&a[i]);
+    printf(""%d\n"",OddSum(a,n));
+    return 0;
+}","C"
+"198","使用函数计算两点间的距离","<p style=""text-align: left;"">本题要求实现一个函数，对给定平面任意两点坐标(x​1​​,y​1​​)和(x​2​​,y​2​​)，求这两点之间的距离。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">double dist( double x1, double y1, double x2, double y2);</p><p style=""text-align: left;"">其中用户传入的参数为平面上两个点的坐标(x1, y1)和(x2, y2)，函数dist应返回两点间的距离。</p>","<p>一行四个浮点数。<br /></p>","<p style=""text-align: left;"">一个浮点数，保留两位小数。<span></span></p>","[{""input"": ""10 10 200 100"", ""output"": ""210.24""}]","904ca438e53282c45853bd479b047763","#include<stdio.h>
+#include<math.h>
+int n,m,k,t;
+double dist( double x1, double y1, double x2, double y2 )
+{
+    return sqrt((x1-x2)*(x1-x2)+(y1-y2)*(y1-y2));
+}
+int main()
+{
+    int i,j;
+    double a,b,c,d;
+    scanf(""%lf%lf%lf%lf"",&a,&b,&c,&d);
+    printf(""%.2f\n"",dist(a,b,c,d));
+    return 0;
+}","C"
+"199","使用函数求素数和","<p style=""text-align: left;"">本题要求实现一个判断素数的简单函数、以及利用该函数计算给定区间内素数和的函数。</p><p style=""text-align: left;"">素数就是只能被1和自身整除的正整数。注意：1不是素数，2是素数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int prime( int p );</p><p style=""text-align: left;"">int PrimeSum( int m, int n );</p><p style=""text-align: left;"">其中函数prime当用户传入参数p为素数时返回1，否则返回0；函数PrimeSum返回区间[m,n]内所有素数的和。题目保证用户传入的参数m≤n。</p>","<p>两个整数m和n。（m &lt;= n）<br /></p>","<p>一个整数表示答案。<br /></p>","[{""input"": ""-1 10"", ""output"": ""17""}]","186d49016e5ea2dde7e1ab7c5dbecf28","#include<stdio.h>
+int n,m,k,t;
+int prime(int p)
+{
+    if(p<=1)return 0;
+    int i;
+    for(i=2;i*i<=p;i++)
+    {
+        if(p%i==0)return 0;
+    }
+    return 1;
+}
+int PrimeSum( int m, int n )
+{
+    int i;
+    int sum=0;
+    for(i=m;i<=n;i++)
+    {
+        if(prime(i))sum+=i;
+    }
+    return sum;
+}
+int main()
+{
+    int i,j;
+    scanf(""%d%d"",&m,&n);
+    printf(""%d\n"",PrimeSum(m,n));
+    return 0;
+}","C"
+"200","使用函数统计指定数字的个数","<p style=""text-align: left;"">本题要求实现一个统计整数中指定数字的个数的简单函数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int CountDigit( int number, int digit );</p><p style=""text-align: left;"">其中number是不超过长整型的整数，digit为[0, 9]区间内的整数。函数CountDigit应返回number中digit出现的次数。</p>","<p>一行两个整数number和digit。<br /></p>","<p>一行一个整数表示答案。<br /></p>","[{""input"": ""-21252 2"", ""output"": ""3""}]","2ea008f24d9c85f28f6b7e0fa196b112","#include<stdio.h>
+int n,m,k,t;
+int CountDigit( int number, int digit )
+{
+    if(number<0)
+    {
+        number=-number;
+    }    if(number==0)return digit==0?1:0;
+    int cnt=0;
+    while(number)
+    {
+        int x=number%10;
+        if(x==digit)cnt++;
+        number/=10;
+    }
+    return cnt;
+}
+int main()
+{
+    int i,j;
+    int number,digit;
+    scanf(""%d%d"",&number,&digit);
+    printf(""%d\n"",CountDigit(number,digit));
+    return 0;
+}","C"
+"201","使用函数输出水仙花数","<p style=""text-align: left;"">水仙花数是指一个N位正整数（N≥3），它的每个位上的数字的N次幂之和等于它本身。例如：153=1^​3​​+5^​3​​+3^​3​​。 本题要求编写两个函数，一个判断给定整数是否水仙花数，另一个按从小到大的顺序打印出给定区间(m,n)内所有的水仙花数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int narcissistic( int number );</p><p style=""text-align: left;"">void PrintN( int m, int n );</p><p style=""text-align: left;"">函数narcissistic判断number是否为水仙花数，是则返回1，否则返回0。</p><p style=""text-align: left;"">函数PrintN则打印闭区间[m, n]内所有的水仙花数，每个数字占一行。题目保证100≤m≤n≤10000。</p>","<p>一行两个整数m，n。<br /></p>","<p>从小到大输出若干行，每行一个水仙花数。<br /></p>","[{""input"": ""153 400"", ""output"": ""153\n370\n371\n""}]","3333904f830e53b0a7e3fb3326be6bbe","#include<stdio.h>
+int n,m,k,t;
+int narcissistic( int number )
+{
+    int save = number;
+    int digits=0;
+    while(number)
+    {
+        digits++;
+        number/=10;
+    }
+    number = save;
+    int sum=0;
+    while(number)
+    {
+        int i,p=1;
+        int digit =number%10;
+        for(i=1;i<=digits;i++)
+        {
+            p*=digit;
+        }
+        sum+=p;
+        number/=10;
+    }
+    return sum==save;
+}
+void PrintN( int m, int n )
+{
+    int i;
+    for(i=m;i<=n;i++)
+    {
+        if(narcissistic(i))
+        {
+            printf(""%d\n"",i);
+        }
+    }
+}
+int main()
+{
+    int i,j;
+    scanf(""%d%d"",&m,&n);
+    PrintN(m,n);
+    return 0;
+}","C"
+"202","使用函数求余弦函数的近似值","<p style=""text-align: left;"">本题要求实现一个函数，用下列公式求cos(x)的近似值，精确到最后一项的绝对值小于e：</p><p style=""text-align: left;"">cos(x)=x^​0​​/0!−x^​2​​/2!+x^​4​​/4!−x^​6​​/6!+⋯</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">double funcos( double e, double x );</p><p style=""text-align: left;"">其中用户传入的参数为误差上限e和自变量x；函数funcos应返回用给定公式计算出来、并且满足误差要求的cos(x)的近似值。输入输出均在双精度范围内。</p>","<p>两个浮点数e和x。<br /></p>","<p>一个浮点数表示答案，保留6位小数。<br /></p>","[{""input"": ""0.01 -3.14"", ""output"": ""-0.999899""}]","31cdbb12e253b801129c42caa770e11a","#include<stdio.h>
+int n,m,k,t;
+double funcos( double e, double x )
+{
+    int i;
+    double ret=1;
+    int sign=-1;
+    double now=1;
+    for(i=1;;i++,sign*=-1)
+    {
+        now*=x*x;
+        now/=(i*2-1);
+        now/=(i*2);
+        ret+=sign*now;
+        if(now<e)break;
+    }
+    return ret;
+}
+int main()
+{
+    int i,j;
+    double e,x;
+    scanf(""%lf%lf"",&e,&x);
+    printf(""%.6f\n"",funcos(e,x));
+    return 0;
+}","C"
+"203","出租车计价","<p>某城市普通出租车收费标准如下：起步里程为3公里，起步费10元，超出起步时:  3公里以上10公里以内的部分(包含十公里)，每公里2元；超过10公里以上的部分加收50%的空驶补贴费，即每公里3元；运营过程中，因路阻及乘客要求临时停车的，每5分钟2元计收(不足五分钟则不收费）。运价计费位数四舍五入，保留到元。编写程序，输入行驶路程（公里）与等待时间（分钟），计算并输出乘客应支付费用（元）。</p>","<p>输入double类型的两个浮点数，分别表示里程数和等待时间。</p>","<p>输出计程车所收费用结果四舍五入。</p>","[{""input"": ""4.25 9.5"", ""output"": ""15""}]","411a88d4add9fe58ad1ad703ff3bfee1","#include<bits/stdc++.h>
+using namespace std;
+double n,m;
+int main(){
+  
+  scanf(""%lf%lf"",&n,&m);
+  
+  double trip =0,sum=0;
+  if(n<=3){
+    trip=10;
+  }
+  else if(n>3&&n<=10){
+    trip = 10+(n-3)*2;
+  }
+  else{
+    trip=10+14+(n-10)*3;
+  }
+  sum = trip + ((int)(m/5))*2;
+  printf(""%d"",int(sum+0.5));
+  
+  return 0;
+  
+}","C++"
+"204","统计学生成绩","<p><font>输入一个正整数</font>n<font>，再输入</font><font>n</font><font>个学生的成绩，统计五分制成绩的成绩分布。百分制成绩到五分制成绩的转换规则：大于或等于</font><font>90</font><font>分为</font><font>A</font><font>，小于</font><font>90</font><font>且大于或等于</font><font>80</font><font>分为</font><font>B</font><font>，小于</font><font>80</font><font>分且大于或等于</font><font>70</font><font>分为</font><font>C</font><font>，小于</font><font>70</font><font>分且大于或等于</font><font>60</font><font>为</font><font>D</font><font>，小于</font><font>60</font><font>分为</font><font>E</font><font>。试着编写相应程序。</font><br /></p>","<p>输入一个n 和n个学生的成绩，n为整数，学生成绩是double形式</p>","<p>输出n个学生的五进制分数,中间用空格隔开。</p>","[{""input"": ""5\n90 80 70 60 50"", ""output"": ""A B C D E""}]","9857fe3322585bb243c24dc946c6b013","#include <stdio.h>
+#include <math.h>
+
+void swap(int* x, int* y) {
+	*x = *y + *x - (*y = *x);
+}
+
+int main() {
+	int n, i;
+	double s;
+	scanf(""%d"", &n);
+	for (i = 1; i <= n; ++i) {
+		scanf(""%lf"", &s);
+		if (s >= 90) printf(""A "");
+		else if (s >= 80) printf(""B "");
+		else if (s >= 70) printf(""C "");
+		else if (s >= 60) printf(""D "");
+		else printf(""E "");
+	}
+	puts("""");
+	return 0;
+}","C"
+"205","三角形判断","<p><font>输入平面上任意三个点的坐标（</font>x1,y1<font>）、（</font><font>x2,y2</font><font>）、（</font><font>x3,y3</font><font>），检验它们能否构成三角形。如果这</font><font>3</font><font>个点能构成一个三角形。如果这</font><font>3</font><font>个点能够构成一个三角形，输出周长和面积（</font><font>2</font><font>位小数）；否则输出“</font><font>Impossible</font><font>”。试编写相应程序。</font><br /></p><p><font><br /></font></p><p><font>提示：在一个三角形中，任意两边之和大于第三边。三角形面积计算公式如下：</font></p><p>Area = sqrt(s(s-a)(s-b)(s-c))<font>，其中</font><font>s = (a+b+c)/2</font></p><p><font><br /></font></p>","<p>输入三个坐标值，按照顺序x1,y1,x2,y2,x3,y3。输入值为int类型。<br /><br /></p>","<p>不能构成输出Impossible，否则输出周长和面积值（都保留两位小数，double类型）<br /><br /></p>","[{""input"": ""0 0 0 4 3 0"", ""output"": ""12.00 6.00""}, {""input"": ""1 2 4 5 7 8"", ""output"": ""Impossible""}]","d9c0e22006a80132aa9d627db888ed40","#include <stdio.h>
+#include <math.h>
+
+double sqr(double x) {
+	return x * x;
+}
+int main() {
+	int x1, y1, x2,y2,x3,y3;
+	scanf(""%d %d %d %d %d %d"", &x1, &y1, &x2, &y2, &x3, &y3);
+	int vx1, vy1, vx2, vy2, vx3, vy3;
+	vx1 = x1 -x2;
+	vy1 = y1 - y2;
+	vx2 = x2 -x3;
+	vy2 = y2 - y3;
+	vx3 = x3 -x1;
+	vy3 = y3 - y1;
+	double s = (double)abs(vx1 * vy2 - vx2 * vy1) / 2;
+	if (s == 0) puts(""Impossible"");
+	else {
+		double l = 	 sqrt(sqr(vx1) + sqr(vy1))
+					+sqrt(sqr(vx2) + sqr(vy2))
+					+sqrt(sqr(vx3) + sqr(vy3));
+		printf(""%.2lf %.2lf\n"", l, s);
+	}
+	return 0;
+}","C"
+"206","求奇数和","<p><font>输入一批正整数（以零或负数为结束标志），求其中的奇数和。试编写相应程序。</font><br /></p>","<p>输入一批正整数（以零或负数为结束标志）并用零或负数结尾<br /></p>","<p>输出其奇数的和（整数形式）。</p>","[{""input"": ""1 2 5 6 3 4 0"", ""output"": ""9""}]","a20b8a67a2aba299aa3271453c98d3ca","#include <stdio.h>
+
+int main() {
+	int x, sum;
+	sum = 0;
+	while (1) {
+		scanf(""%d"", &x);
+		if (x <= 0) break;
+		if (x % 2 == 1) sum = sum + x;
+	}
+	printf(""%d"", sum);
+	return 0;
+}","C"
+"207","展开式求和","<p><font>输入一个实数</font>x<font>，计算并输出下式的和，直到最后一项的绝对值小于</font><font>0.00001</font><font>，计算结果保留四位小数。要求定义和调用函数</font><font>fact(n)</font><font>计算</font><font>n</font><font>的阶乘，可以调用</font><font>pow()</font><font>函数求幂。试编写相应程序。</font></p><p>S= 1+x+x^2/2! + x^3/3! + x^4/4! +<font>……</font></p>","<p>输入一个实数x（double类型）</p>","<p>输出序列求和的值，double类型，结果保留4位小数。</p>","[{""input"": ""1"", ""output"": ""2.7183""}]","27f5940d07972833c32b7cd6c320ead9","#include<bits/stdc++.h>
+using namespace std;
+int fact(int n){
+	if(n==1)  return 1;
+	else return n*fact(n-1); 
+}
+int main(){
+    double x,ans=1;
+    scanf(""%lf"",&x);
+    int i=1;
+    double y=x;
+    ans+=x;
+    while(abs(y/fact(i))>=0.00001){
+    	i++;
+    	y=(double)pow(x,i);
+    	ans+=y/fact(i); 
+	}
+	printf(""%.4f"",ans); 
+	return 0;
+}","C++"
+"208","求序列和","<p><font>输入一个整数</font>n<font>，输出</font><font>2/1+3/2+5/3+8/5+</font><font>……的前</font><font>n</font><font>项之和，保留</font><font>2</font><font>位小数，该序列从第二项起，每一项的分子是前一项分子与分母的和，分母是前一项的分子。试编写相应的程序。</font><br /></p>","<p>输入一个整数n</p>","<p>输出序列和，double类型，结果保留两位小数</p>","[{""input"": ""2"", ""output"": ""3.50""}]","35d0727a2fef0a6db26d47b890f907a2","#include<bits/stdc++.h>
+using namespace std;
+double f(double m){
+	if(m==1 || m==0) return 1;
+	else return f(m-1)+f(m-2);
+}
+int main(){
+    double ans;
+    int p;
+    double m=2,n=1;
+    scanf(""%d"",&p);
+    for(int i=1;i<=p;i++){
+    	ans+=m/n;
+    	m=m+n;
+    	n=m-n;
+	}
+	printf(""%.2f"",ans);
+	return 0;
+}","C++"
+"209","序列求和","<p><font>输入两个正整数</font>a<font>和</font><font>n</font><font>，求</font><font>a+aa+aaa+aa...a</font><font>（</font><font>n</font><font>个</font><font>a</font><font>）之和。试编写相应程序。</font><br /></p>","<p>输出两个正整数a和n</p>","<p>输出序列之和</p>","[{""input"": ""2 3"", ""output"": ""246""}]","7f2ded5c61679aaff2ccb66a096747c0","#include<bits/stdc++.h>
+using namespace std;
+int f(int m,int n){
+	int p=0;
+	while(n!=0){
+		p=p*10+m;
+		n--;
+	} 
+	return p;
+}
+int main(){
+    int m,n,ans;
+    scanf(""%d%d"",&m,&n);
+    for(int i=1;i<=n;i++){
+    	ans+=f(m,i);
+	}
+	printf(""%d"",ans);
+	return 0;
+}","C++"
+"210","换硬币","<p><font>将一笔零钱（大于</font>8<font>分，小于</font><font>1元</font><font>，精确到分），换成</font><font>5</font><font>分、</font><font>2</font><font>分和</font><font>1</font><font>分的硬币，每种硬币至少有一枚。输入金额，问有几种换法，输出有多少种换法。试编写相应程序。</font><br /></p>","<p>输入整数金额（单位分），金额范围：8~100分</p>","<p>输出有多少种换法</p>","[{""input"": ""9"", ""output"": ""1""}]","9ce7f06fbcb0ec8c67c4f8119afe0cc9","#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+    int n,ans;
+    scanf(""%d"",&n);
+    n=n-8;
+    for(int i=0;i<=n/5;i++){
+    	ans+=(n-5*i)/2+1; 
+	}
+	printf(""%d"",ans);
+	return 0;
+}","C++"
+"211","输出水仙花数数量","<p><font>输入一个正整数</font>n<font>（</font><font>3&lt;=n&lt;=7</font><font>），输出所有</font><font>n</font><font>位水仙花数。水仙花数是指一个</font><font>n</font><font>位正整数，它的各位数字的</font><font>n</font><font>次幂之和等于它本身。输出n位所有水仙花数数量，试编写相应程序。</font></p><p><font>例如：</font>153<font>各位数字的3次幂和是</font><font>1^3+5^3+3^3=153</font><font>。</font></p>","<p>输入一个正整数n</p>","<p>输出n位所有水仙花数数量</p>","[{""input"": ""3"", ""output"": ""4""}]","fabb4c770466b9a1d26676e519c81eae","#include <stdio.h>
+#include <math.h>
+#include <string.h>
+
+int cnt = 0, n;
+int MAX;
+int pw[15];
+
+void find(int p, int v, int s) {
+	if (p == n + 1) {
+		if (v == s) cnt ++;
+		return;
+	}
+	int i;
+	for (i = 0; i < 10; ++i) {
+		if (p == 1 && i == 0) continue;
+		if (s + pw[i] <= MAX) find(p + 1, v * 10 + i, s + pw[i]);
+	}
+}
+
+int main() {
+	scanf(""%d"", &n);
+	int i, j;
+	for (i = 1;i <= n; ++i) MAX = MAX * 10 + 9;
+	
+	pw[0] = 0;
+	for (i = 1; i < 10; ++i) {
+		pw[i] = 1;
+		for (j = 1; j <= n; ++j) pw[i] = pw[i] * i;
+	}
+	
+	find(1, 0, 0);
+	printf(""%d"", cnt);
+	return 0;
+}","C"
+"212","求最大公约数和最小公倍数","<p><font>输入两个正整数</font>m<font>和</font><font>n</font><font>（</font><font>m&lt;=1000,n&lt;=1000</font><font>），求其最大公约数和最小公倍数，试编写相应程序。</font><br /></p>","<p>输入两个整数m 和 n（m&lt;=1000,n&lt;=1000）.</p>","<p>输出其最大公约数和最小公倍数，输出用一个空格隔开。</p>","[{""input"": ""15 25"", ""output"": ""5 75""}]","b99cca6ef5e0c589ef3882e9e7ba732d","#include<bits/stdc++.h>
+using namespace std;
+
+int gcd(int m,int n){
+	if(m<n) return gcd(m,n-m);
+	if(m>n) return gcd(m-n,n);
+	if(m==n) return m;
+}
+int main(){
+    int m,n;
+    scanf(""%d%d"",&m,&n);
+    
+	printf(""%d %d"",gcd(m,n),m*n/gcd(m,n));
+	return 0;
+}","C++"
+"213","高空坠球","<p><font>皮球从</font>height<font>（米）高度自由落下，触地后反弹到原高度的一半再落下，再反弹…… 如此反复。问皮球在</font><font>n</font><font>次反弹的高度是多少？输出保留2</font><font>位小数，试编写相应程序。</font><br /></p>","<p>输入下放高度height（米）和 n 次反弹。</p>","<p>输出n次反弹的高度（米），保留2位小数，输出为double类型</p>","[{""input"": ""8 4"", ""output"": ""0.50""}]","49a1319c405eb043b4912345c056ed38","#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+    int n;
+    double h;
+    scanf(""%lf%d"",&h,&n);
+    while(n!=0){
+    	h=h/2;
+    	n--;
+	}
+	h=round(h*100);
+	printf(""%.2f"",h/100);
+	return 0;
+}","C++"
+"214","打印菱形星号“*”图案","<p><font>输入一个正整</font><font>数</font>n<font>（</font><font>n</font><font>为奇数），打印一个高度为</font><font>n</font><font>的“</font><font>*</font><font>”菱形图案。试编写相应程序。</font></p>","<p>输入一个整数 n</p>","<p>打印一个高度为n的棱形图案，非 “*” 号区域用空格字符填充，上下行之间并无空行。</p>","[{""input"": ""7"", ""output"": ""   *\n  ***\n *****\n*******\n *****\n  ***\n   *""}]","95f6b0ef564492ecba6c3da824934e54","#include <stdio.h>
+#include <math.h>
+#include <string.h>
+
+int main() {
+	int n, m, i, j;
+	scanf(""%d"", &n);
+	m = n / 2 + 1;
+	for (i = 1; i <= n; ++i) {
+		int d;
+		if (i <= m) d = m - i;
+		else d = i - m;
+		d = m - 1 - d;
+		for (j = 1; j <= n; ++j) {
+			if (j >= m - d && j <= m + d) putchar('*');
+			else if (j < m -d) putchar(' ');
+		}
+		puts("""");
+	}
+	return 0;
+}","C"
+"215","猴子吃桃问题","<p><font>一只猴子第一天摘下若干个桃子，当即吃了一半，还不过瘾，多吃了一个；第二天早上又将剩下桃子吃掉一半，又多吃了一个。以后每天早上都是了前一天剩下的一半加一个。到第</font>n<font>天早上想再吃时就只剩下一个桃子了。问：第一天一共摘了多少个桃子？试编写相应程序（提示：采取逆向思维的方法，从后往前判断）</font><br /></p>","<p>输入正整数n，表示第n天。<br /></p>","<p>输出桃子个数。</p>","[{""input"": ""10"", ""output"": ""1534""}]","15a6cd52457a3ba0927f4be90a0b856f","#include <stdio.h>
+
+int main() {
+	int n,s = 1;
+	scanf(""%d"", &n);
+	while (--n) {
+		s = (s + 1) * 2;
+	}
+	printf(""%d\n"", s);
+	return 0;
+}","C"
+"216","兔子繁衍问题","<p><font>一对兔子，从出生后第三个月起每个月都生一对兔子。小兔子长到第</font>3<font>个月后每个月又生一对兔子。假如兔子都不死，请问第一个月出生的一对兔子，至少需要繁衍到第几个月时兔子总数才可以达到</font><font>n</font><font>对？输入一个不超过</font><font>10000</font><font>的正整数</font><font>n</font><font>，输出兔子总数达到</font><font>n</font><font>最少需要的月数。试编写相应程序。</font><br /></p>","<p>输入比较的整数对n</p>","<p>输入达到 n 最少需要的月数。</p>","[{""input"": ""5"", ""output"": ""5""}]","18c8434c79da2df4e908488576cf63b0","#include <stdio.h>
+
+int main() {
+	int n, cnt = 1;
+	int t1 = 1, t2 = 0, t3 = 0;
+	scanf(""%d"", &n);
+	while (1) {
+		if ((t1 + t2 + t3) >= n) break;
+		cnt ++;
+		int tmp = t3;
+		t3 += t2;
+		t2 = t1;
+		t1 = t3;
+	}
+	printf(""%d\n"", cnt);
+	return 0;
+}","C"
+"246","分类统计字符个数","<p style=""text-align: left;"">本题要求实现一个函数，统计给定字符串中英文字母、空格或回车、数字字符和其他字符的个数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">void StringCount( char s[] );</p><p style=""text-align: left;"">其中char s[]是用户传入的字符串。函数StringCount须在一行内按照</p><p style=""text-align: left;"">英文字母个数,空格或回车个数,数字字符个数,其他字符个数</p><p style=""text-align: left;"">的格式输出。</p>","<p>若干行字符串。<br /></p>","<p>一行四个整数表示答案，以空格隔开。<br /></p>","[{""input"": ""aZ &\n09 Az\n"", ""output"": ""4 3 2 1""}]","e2b7bda41a77358f4cf4adf7d7f7dd7f","#include <stdio.h>
+#define maxn 100010
+int n,m,k,t;
+char a[maxn];
+
+int main()
+{
+    int i,j;
+    int cnta=0,cntb=0,cntc=0,cntd=0;
+    int f=0;
+    while(gets(a))
+    {
+        if(f)cntb++;
+        else f=1;
+        for(i=0;a[i];i++)
+        {
+            if(a[i]>='a'&&a[i]<='z' || (a[i]>='A'&&a[i]<='Z'))
+            {
+                cnta++;
+            }
+            else if(a[i]==' ')
+            {
+                cntb++;
+            }
+            else if(a[i]>='0'&&a[i]<='9')
+            {
+                cntc++;
+            }
+            else cntd++;
+        }
+    }
+    printf(""%d %d %d %d\n"",cnta,cntb,cntc,cntd);
+    return 0;
+}","C"
+"247","使用函数求特殊a串数列和","<p style=""text-align: left;"">给定两个均不超过9的正整数a和n，要求编写函数求a+aa+aaa++⋯+aa⋯a（n个a）之和。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int fn( int a, int n );</p><p style=""text-align: left;"">int SumA( int a, int n );</p><p style=""text-align: left;"">其中函数fn须返回的是n个a组成的数字；SumA返回要求的和。</p>","<p>一行两个整数a和n。<br /></p>","<p>一行一个整数。<br /></p>","[{""input"": ""2 3"", ""output"": ""246""}]","d1e8e938ef0081d690855a94f2250e03","#include<stdio.h>
+int fn(int a,int n)
+{
+	int b=a;
+	int i=2;
+	if (n==1)
+	return a;
+	while (i<=n)
+	{
+		b=10*b+a;
+		i=i+1;
+	}
+	return b;
+}
+int SumA(int a,int n)
+{
+	int sum=0;
+	for (int i=1;i<=n;i++)
+	{
+		sum=sum+fn(a,i);
+	}
+	return sum;
+}
+int main()
+{
+	int a,n;
+	scanf(""%d %d"",&a,&n);
+		printf(""%d"",SumA(a,n));
+return 0;
+}","C"
+"248","使用函数输出指定范围内的完数","<p style=""text-align: left;"">本题要求实现一个函数，输出两正整数m和n（0&lt;m≤n≤10000）之间的所有完数个数。所谓完数就是该数恰好等于除自身外的因子之和，特别的，1也算完数。例如：6=1+2+3，其中1、2、3为6的因子。</p><p style=""text-align: left;"">如果给定区间内没有完数，则输出一行“No perfect number”。</p>","<p>一行两个整数m和n。<br /></p>","<p>输出一行，表示答案。<br /></p>","[{""input"": ""1 30"", ""output"": ""3""}]","6a68acab01069c23546384d687f3b34a","#include<stdio.h>
+int n,m,k,t;
+int main()
+{
+    int i,j;
+    scanf(""%d%d"",&m,&n);
+    int ret=0;
+    for(i=m;i<=n;i++)
+    {
+	    int cur=0;
+	    for(j=1;j*j<=i;j++)
+	    {
+		    if(i%j==0)
+		    {
+			    cur+=j;
+			    if(i/j != i && i/j!=j)
+			    {
+				    cur+=i/j;
+			    }
+		    }
+	    }
+	    if(cur==i)ret++;
+    }
+    if(ret!=0)printf(""%d\n"",ret);
+    else printf(""No perfect number\n"");
+    return 0;
+}","C"
+"249","使用函数输出指定范围内的Fibonacci数","<p>本题要求实现一个计算Fibonacci数的简单函数，并利用其实现另一个函数，输出两正整数m和n（0&lt;m≤n≤10000）之间的所有Fibonacci数。所谓Fibonacci数列就是满足任一项数字是前两项的和（最开始两项均定义为1）的数列。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int fib( int n );</p><p style=""text-align: left;"">void PrintFN( int m, int n );</p><p style=""text-align: left;"">其中函数fib须返回第n项Fibonacci数；函数PrintFN要在一行中输出给定范围[m, n]内的所有Fibonacci数，相邻数字间有一个空格，行末不得有多余空格。如果给定区间内没有Fibonacci数，则输出一行“No Fibonacci number”。</p>","<p>一行三个整数m，n，t。</p>","<p>第一行输出fib(t)的值。</p><p>接下来一行输出闭区间[m,n]之间所有Fibonacci数。</p>","[{""input"": ""20 100 7"", ""output"": ""13\n21 34 55 89\n""}]","dadb8e18f6b27a10dfbdce294faff0e2","#include <stdio.h>
+
+int fib( int n)
+{
+	if(n==1)return 1;
+	for(int i=1,j=1,cur=2,k=1;cur<=n;i+=j,k=i,i=j,j=k,cur+=1)
+	{
+		if(cur==n)return j;
+	}
+}
+void PrintFN( int m, int n )
+{
+	int cnt=0;
+	int not_first=0;
+	for(int i=1;fib(i)<=n;i++)
+	{
+		if(fib(i)>=m)
+		{
+			cnt=cnt+1;
+			if(not_first)printf("" "");
+			else not_first=1;
+			printf(""%d"",fib(i));
+		}
+	}
+	if(!cnt)printf(""No Fibonacci number"");
+	else printf(""\n"");
+}
+	
+int main()
+{
+    int m, n, t;
+
+    scanf(""%d %d %d"", &m, &n, &t);
+    printf(""%d\n"",fib(t));
+    PrintFN(m, n);
+
+    return 0;
+}","C"
+"250","使用函数验证哥德巴赫猜想","<p>本题要求实现一个判断素数的简单函数，并利用该函数验证哥德巴赫猜想：任何一个不小于6的偶数均可表示为两个奇素数之和。最后给定两个整数m和n，按顺序输出满足条件的数，并按一定形式输出。（素数就是只能被1和自身整除的正整数。注意：1不是素数，2是素数。）</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int prime( int p );</p><p style=""text-align: left;"">void Goldbach( int n );</p><p style=""text-align: left;"">其中函数prime当用户传入参数p为素数时返回1，否则返回0；函数Goldbach按照格式“n=p+q”输出n的素数分解，其中p≤q均为素数。又因为这样的分解不唯一（例如24可以分解为5+19，还可以分解为7+17），要求必须输出所有解中p最小的解。</p>","<p>一行两个整数m和n。（6 &lt;= m &lt;= n &lt;= 1000）。<br /></p>","<p>输出若干行，每行以“n=p+q”的格式输出。<br /></p>","[{""input"": ""89 100"", ""output"": ""90=7+83\n92=3+89\n94=5+89\n96=7+89\n98=19+79\n100=3+97\n""}]","3c481b3a1c2a619452da25b01bcfa63c","#include <stdio.h>
+#include <math.h>
+ 
+int prime( int p );
+void Goldbach( int n );
+ 
+int main()
+{
+    int m, n, i, cnt;
+ 
+    scanf(""%d %d"", &m, &n);
+    if ( m < 6 ) m = 6;
+    if ( m%2 ) m++;
+    cnt = 0;
+    for( i=m; i<=n; i+=2 ) {
+        Goldbach(i);
+    }
+ 
+    return 0;
+}
+ 
+/* 你的代码将被嵌在这里 */
+
+int prime( int p )
+{	
+	int i ;
+	if(p<=1){
+		return 0;	
+	}else if (p==2){
+		return 1;
+	}else{
+		for(i=2;i<=p/2;i++){
+			if(p%i==0){
+				return 0;
+			} else if(i>p/2){
+				return 1;	
+			}
+		}
+	}
+	return 1;
+}
+ 
+void Goldbach( int n ){
+	int a;
+	int count=0;
+	for(a=2; a<=n;a++){	
+		if(prime(a)==1&&prime(n-a)==1){
+			count++;
+			if(count==1){
+				printf(""%d=%d+%d\n"",n,a,n-a);
+			}
+		}
+	}
+}","C"
+"251","使用函数输出一个整数的逆序数","<p style=""text-align: left;"">本题要求实现一个求整数的逆序数的简单函数。（注意：逆序后去掉前导0）</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int reverse( int number );</p><p style=""text-align: left;"">其中函数reverse须返回用户传入的整型number的逆序数。</p>","<p>一行一个整数n。<br /></p>","<p>一个整数表示答案。<br /></p>","[{""input"": ""-12340"", ""output"": ""-4321""}]","27e8f5509ea920fa52533463ca07ef27","#include<stdio.h>
+#define maxn 10001
+int n,m,k,t;
+int num[maxn];
+int main()
+{
+	int i,j;
+	int cnt=0;
+	scanf(""%d"",&n);
+	if(n==0)puts(""0"");
+	else if(n>0)
+	{
+		while(n)
+		{
+			num[cnt++]=n%10;
+			n/=10;
+		}
+		i=0;
+		while(i<cnt && num[i]==0)i++;
+		for(;i<cnt;i++)printf(""%d"",num[i]);
+		printf(""\n"");
+	}
+	else
+	{
+		n=-n;
+		while(n)
+		{
+			num[cnt++]=n%10;
+			n/=10;
+		}
+		i=0;
+		while(i<cnt && num[i]==0)i++;
+		printf(""-"");
+	        for(;i<cnt;i++)printf(""%d"",num[i]);	
+		printf(""\n"");
+	}
+
+}","C"
+"252","简单计算器","<p>模拟简单运算器的工作。假设计算器只能进行加减乘除运算，运算数和结果都是整数，四种运算符的优先级相同，按从左到右的顺序计算。<br /></p>","<p>输入在一行中给出一个四则运算算式，没有空格，且至少有一个操作数。遇等号”=”说明输入结束。<br /></p>","<p>在一行中输出算式的运算结果，保留两位小数；或者如果除法分母为0或有非法运算符，则输出错误信息“ERROR”。<br /></p>","[{""input"": ""1+2*10-10/2="", ""output"": ""10.00""}]","8e84ad834c42f52c8604957ed2e2d31f","#include<stdio.h>
+#define maxn 100010
+char a[maxn];
+int n,m,k,t;
+
+int main()
+{
+	int i,j;
+	scanf(""%s"",a);
+	double ret=0;
+	int cur=0;
+	int f=1;
+	for(i=0;a[i];i++)
+	{
+		if(a[i]>='0' && a[i]<='9')
+		{
+			int now=0;
+			for(j=i;a[j] && a[j]>='0' && a[j]<='9';j++)
+			{
+				now=now*10+a[j]-'0';
+			}
+			i=j-1;
+			if(cur==0)ret+=now;
+			else if(cur==1)ret-=now;
+			else if(cur==2)ret*=now;
+			else if(cur==3)
+			{
+				if(now==0)f=0;
+				else ret/=now;
+			}
+		}
+		else 
+		{
+			if(a[i]=='+')cur=0;
+			else if(a[i]=='-')cur=1;
+			else if(a[i]=='*')cur=2;
+			else if(a[i]=='/')cur=3;
+			else cur=4;
+		}
+	}
+	if(f)printf(""%.2f\n"",ret);
+	else printf(""ERROR\n"");
+}","C"
+"253","统计一行文本的单词个数","<p>本题目要求编写程序统计一行字符中单词的个数。所谓“单词”是指连续不含空格的字符串，各单词之间用空格分隔，空格数可以是多个。<br /></p>","<p>输入给出一行字符。<br /></p>","<p>在一行中输出单词个数。<br /></p>","[{""input"": ""Let's go to room 209."", ""output"": ""5""}]","8406c6429b3f8091822c27072a7a333d","#include<stdio.h>
+#define maxn 100010
+char a[maxn];
+int n,m,k,t;
+int main()
+{
+	int i,j;
+	gets(a);
+	int ret=0;
+	for(i=0;a[i];i++)
+	{
+		if(a[i]==' ')continue;
+		for(j=i;a[j] && a[j]!=' ';j++);
+		ret++;
+		i=j-1;
+	}
+	printf(""%d\n"",ret);
+	return 0;
+}","C"
+"270","选择排序","<p><font>输入一个正整数</font>n(1&lt;n&lt;=10),<font>再输入</font><font>n</font><font>个整数，将他们从大到小排序后输出。试编写相应程序。</font><br /></p>","<p>先输入一个n 然后在输入n个数，都是整数形式。<br /><br /></p>","<p>输出从大到小排序后的数。中间用空格隔开，输出结尾不保留空格。</p>","[{""input"": ""5\n1 2 3 4 5"", ""output"": ""5 4 3 2 1""}]","82d411e82b2a5c616c4292bfe4863a97","#include<bits/stdc++.h>
+using namespace std;
+int a[11];
+bool cmp(int a,int b){
+	return a>b;
+}
+int main(){
+	int n;
+	scanf(""%d"",&n);
+	for(int i=0;i<n;i++){
+		scanf(""%d"",&a[i]);
+	}
+	sort(a,a+n,cmp);
+	for(int i=0;i<n-1;i++){
+		printf(""%d "",a[i]);
+	}
+	printf(""%d"",a[n-1]);
+	return 0;
+}","C++"
+"271","输出华氏-摄氏温度转换表","<p>输入2个正整数lower和upper（lower≤upper≤100），请输出一张取值范围为[lower，upper]、且每次增加2华氏度的华氏-摄氏温度转换表。</p><p>温度转换的计算公式：C=5×(F−32)/9，其中：C表示摄氏温度，F表示华氏温度。</p>","<p>在一行中输入2个整数，分别表示lower和upper的值，中间用空格分开<br /></p>","<p style=""text-align: left;"">每行输出一个华氏温度fahr（整型）与一个摄氏温度celsius（浮点数，保留一位小数），并以空格隔开。</p><p style=""text-align: left;"">若输入的范围不合法，则输出&quot;Invalid&quot;。</p>","[{""input"": ""32 35\n"", ""output"": ""32 0.0\n34 1.1\n\n""}, {""input"": ""40 30\n"", ""output"": ""Invalid\n""}]","c9fc5bd14fd2b175010700ac400c92b8","#include <stdio.h>
+#include <assert.h>
+int n,m,k,t;
+int main()
+{
+    int i,j;
+    //freopen(""in.txt"",""r"",stdin);
+    int lower,upper;
+    scanf(""%d%d"",&lower,&upper);
+    assert(upper <= 100); 
+    if(lower>upper)
+    {
+        puts(""Invalid"");
+        return 0;
+    }
+    for(i=lower;i<=upper;i+=2)
+    {
+        printf(""%d %.1f\n"",i,5.0*(i-32)/9);
+    }
+    return 0;
+}","C"
+"272","计算分段函数","<p>计算下列分段函数f(x)的值：<br /></p><p><img alt=""image.png"" src=""/public/upload/5589a76c17.png"" width=""300"" height=""59.85401459854015"" /><br /></p><p>注：可在头文件中包含math.h，并调用sqrt函数求平方根，调用pow函数求幂。<br /></p>","<p>输入在一行中给出实数x。<br /></p>","<p>在一行中按“f(x) = result”的格式输出，其中x与result都保留两位小数。<br /></p>","[{""input"": ""10"", ""output"": ""f(10.00) = 3.16""}, {""input"": ""-0.5"", ""output"": ""f(-0.50) = -2.75""}]","98312d65fd10d3b2cd9b04c8a12196b8","#include <stdio.h>
+#include <math.h>
+
+int main() {
+	double x;
+	scanf(""%lf"", &x);
+	if (x >= 0) {
+		printf(""f(%.2f) = %.2f\n"", x, sqrt(x));
+	}
+	else {
+		printf(""f(%.2f) = %.2f\n"", x, (x + 1) * (x + 1) + 2 * x + 1.0 / x);
+	}
+	return 0;
+}","C"
+"273","方阵循环右移","<p>本题要求编写程序，将给定n×n方阵中的每个元素循环向右移m个位置，即将第0、1、⋯、n−1列变换为第n−m、n−m+1、⋯、n−1、0、1、⋯、n−m−1列。<br /></p>","<p>输入第一行给出两个正整数m和n（1≤n≤6）。接下来一共n行，每行n个整数，表示一个n阶的方阵。<br /></p>","<p>按照输入格式输出移动后的方阵：即输出n行，每行n个整数，每个整数后输出一个空格。<br /></p>","[{""input"": ""2 3\n1 2 3\n4 5 6\n7 8 9\n"", ""output"": ""2 3 1 \n5 6 4 \n8 9 7 \n""}]","f0dce15a91875e718472d17ac6094f77","#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+int n,m,k,t;
+int a[10][10];
+int main()
+{
+    int i,j;
+    //freopen(""/home/dongyu/桌面/cpp/方阵循环右移/5.in"",""r"",stdin);
+    //freopen(""/home/dongyu/桌面/cpp/方阵循环右移/5.out"",""w"",stdout);
+    scanf(""%d%d"",&m,&n);
+    for(i=0;i<n;i++)
+    {
+        for(j=0;j<n;j++)
+        {
+            scanf(""%d"",&a[i][j]);
+        }
+    }
+    for(i=0;i<n;i++)
+    {
+        for(j=0;j<n;j++)
+        {
+            printf(""%d "",a[i][(j-m%n+n)%n]);
+        }
+        printf(""\n"");
+    }
+    return 0;
+}","C"
+"274","猜数字游戏","<p>猜数字游戏是令游戏机随机产生一个100以内的正整数，用户输入一个数对其进行猜测，需要你编写程序自动对其与随机产生的被猜数进行比较，并提示大了（“Too big”），还是小了（“Too small”），相等表示猜到了。如果猜到，则结束程序。程序还要求统计猜的次数，如果1次猜出该数，提示“Bingo!”；如果3次或者3次以内猜到该数，则提示“Lucky You!”；如果超过3次但是在N（&gt;3）次以内（包括第N次）猜到该数，则提示“Good Guess!”；如果超过N次都没有猜到，则提示“Game Over”，并结束程序。如果在到达N次之前，用户输入了一个负数，也输出“Game Over”，并结束程序。<br /></p>","<p>输入第一行中给出两个不超过100的正整数，分别是游戏机产生的随机数、以及猜测的最大次数N。最后每行给出一个用户的输入，直到出现负数为止。<br /></p>","<p>在一行中输出每次猜测相应的结果，直到输出猜对的结果或“Game Over”则结束。<br /></p>","[{""input"": ""58 4\n70\n50\n56\n58\n60\n-2\n"", ""output"": ""Too big\nToo small\nToo small\nGood Guess!\n""}]","ad2d03f556feac8e155ebab8a027d2d9","#include<stdio.h>
+int main()
+{
+	int x,n,a;
+	scanf(""%d%d"",&n,&x);
+	for (int i=1;i<=x;i++)
+	{
+		scanf(""%d"",&a);
+		if (a<0)
+		{
+			printf(""Game Over\n"");
+			return 0;
+		}
+		if (a>n)
+		{
+			printf(""Too big\n"");
+		}
+		if (a<n)
+		{
+			printf(""Too small\n"");
+		}
+		if (a==n)
+		{
+			if (i==1)
+			{
+				printf(""Bingo!\n"");
+				return 0;
+			}
+			if(i>1 &&i<=3)
+			{
+				printf(""Lucky You!\n"");
+				return 0;
+			}
+			if (i>3)
+			{
+				printf(""Good Guess!\n"");
+				return 0;
+			}
+		}
+	}
+	printf(""Game Over\n"");
+	return 0;
+}","C"
+"275","矩阵运算","<p>给定一个n×n的方阵，本题要求计算该矩阵除副对角线、最后一列和最后一行以外的所有元素之和。副对角线为从矩阵的右上角至左下角的连线。<br /></p>","<p>输入第一行给出正整数n（1&lt;n≤10）；随后n行，每行给出n个整数，其间以空格分隔。<br /></p>","<p>在一行中给出该矩阵除副对角线、最后一列和最后一行以外的所有元素之和。<br /></p>","[{""input"": ""4\n2 3 4 1\n5 6 1 1\n7 1 8 1\n1 1 1 1\n"", ""output"": ""35""}]","4c41e7b2578cb093c07c606437ee841b","#include <stdio.h>
+
+const int MAXN = 15;
+
+int main() {
+	int M[MAXN][MAXN];
+	int n;
+	scanf(""%d"", &n);
+	long long sum = 0;
+	for (int i = 1; i <= n; ++i) {
+		for (int j = 1; j <= n; ++j) {
+			scanf(""%d"", &M[i][j]);
+			if (i == n || j == n) continue;
+			if (i + j == n + 1) continue;
+			sum += M[i][j];
+		}
+	}
+
+	printf(""%lld\n"", sum);
+	return 0;
+}","C"
+"276","天数计算","<p>输入某年某月某日，判断这几一天是这一年的第几天？<br /></p>","<p>分别输入整数形式的某年某月某日<br /></p>","<p>判断这一天是这一年的第几天，输出为整数形式<br /></p>","[{""input"": ""2018 12 6"", ""output"": ""340""}, {""input"": ""2020 3 1\n"", ""output"": ""61""}]","a358f8a413ab1430a66c8791b2d61b0f","#include <stdio.h>
+#include <math.h>
+int n,m,k,t;
+int mon[] = {31,28,31,30,31,30,31,31,30,31,30,31};
+int main()
+{
+    int i,j;
+    int a,b,c;
+    scanf(""%d%d%d"",&a,&b,&c);
+    b--;
+    if((a%4==0 && a%100!=0) || a%400==0)
+    {
+        mon[1]=29;
+    }
+    int ret=c;
+    for(i=0;i<b;i++)ret+=mon[i];
+    printf(""%d\n"",ret);
+    return 0;
+}","C"
+"278","素数个数","<p>给定两个数m和n，求m和n之间的素数个数（包括m,n）,试编写相应程序。<br /></p>","<p>依次输入两个整数m,n，m&lt;n。<br /></p>","<p>输出m,n和n之间的个数，输出为整数形式。<br /></p>","[{""input"": ""2 10"", ""output"": ""4""}]","6c2582284ed6900d872d6a820fc85858","#include <stdio.h>
+#include <math.h>
+int n,m,k,t;
+int prime(int x)
+{
+    if(x<=1)return 0;
+    if(x==2||x==3)return 1;
+    if(x%6!=1 && x%6!=5)return 0;
+    int i;
+    for(i=5;i*i<=x;i+=6)
+    {
+        if(x%i==0 || x%(i+2)==0)return 0;
+    }
+    return 1;
+}
+int main()
+{
+    int i,j;
+    scanf(""%d%d"",&n,&m);
+    int ret=0;
+    for(i=n;i<=m;i++)
+    {
+        if(prime(i))ret++;
+    }
+    printf(""%d\n"",ret);
+    return 0;
+}","C"
+"279","斐波那契数列","<p>给出一个n，求斐波那契数列第n项和第n-1项两数的最大公约数和最小公倍数（n&gt;=4）<br /></p>","<p>输入一个正整数n（n&gt;=4）。<br /></p>","<p>分别输出第n项和n-1的最大公约数和最小公倍数（整数形式）。<br /></p>","[{""input"": ""6"", ""output"": ""1 40""}]","9d61971ebad718d28ed226cac8528f31","#include <stdio.h>
+#include <math.h>
+int n;
+long long f[60];
+long long gcd(long long x,long long y)
+{
+    return x==0?y:gcd(y%x,x);
+}
+long long lcm(long long x,long long y)
+{
+    return x/gcd(x,y)*y;
+}
+int main()
+{
+    int i,j;
+    f[1]=f[2]=1;
+    for(i=3;i<60;i++)f[i]=f[i-1]+f[i-2];
+    scanf(""%d"",&n);
+    printf(""%lld %lld\n"",gcd(f[n],f[n-1]),lcm(f[n],f[n-1]));
+    return 0;
+}","C"
+"282","求一批整数出现最多的数字。","<p><font>输入一个正整数</font>n<font>（</font><font>1&lt;n&lt;=1000</font><font>），再输入</font><font>n</font><font>个整数，分析每个整数的每一位数字，求出现次数最多的数字。例如输入</font><font>n</font><font>个整数，分析每个整数的每一位数字，求出现次数最多的数字。例如输入</font><font>3</font><font>个整数</font><font>1234</font><font>、</font><font>2345</font><font>、</font><font>3456</font><font>，其中出现次数最多的数字是</font><font>3</font><font>和</font><font>4</font><font>，均出现了</font><font>3</font><font>次。试编写相应程序。</font><br /></p>","<p><font>输入一个正整数</font>n<font>（</font><font>1&lt;n&lt;=1000</font><font>），再输入</font><font>n</font><font>个整数。</font><br /></p>","<p>输出出现次数最多的数字，如果是多个数字同时出现，按从小到大输出，之间用空格隔开，最后无空格。</p>","[{""input"": ""3\n1234 2345 3456\n"", ""output"": ""3 4""}]","e61505fff8a558347b50adf2d060950c","#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+#define MAXN 15
+
+char s[MAXN];
+int cnt[MAXN], mx = 0;
+
+int main() {
+	int n;
+	scanf(""%d"", &n);
+	while (n--) {
+		scanf(""%s"", s);
+		int len = strlen(s);
+		for (int i = 0; i < len; ++i) {
+			int x = s[i] - '0';
+			cnt[x] ++;
+		}
+	}
+
+	for (int i = 0; i < 10; ++i) if (mx < cnt[i]) mx = cnt[i];
+	int f = 0;
+	for (int i = 0; i < 10; ++i) {
+		if (mx == cnt[i]) 	{
+			if (!f) printf(""%d"", i), f = 1;
+			else printf("" %d"", i);
+		}
+	}
+	return 0;
+}","C"
+"283","判断上三角矩阵","<p><font>输入一个正整数</font>n(1&lt;=n&lt;=6)<font>和</font><font>n</font><font>阶方阵</font><font>a</font><font>中的元素，如果</font><font>a</font><font>是上三角矩阵，输出</font>”YES”,<font>否则输出“</font><font>NO</font><font>”。</font><br /></p>","<p><font>输入一个正整数</font>n(1&lt;=n&lt;=6)<font>和</font><font>n</font><font>阶方阵</font><font>a</font><font>中的元素，方阵中a的元素为整数形式</font><br /></p>","<p><font>如果</font><font>a</font><font>是上三角矩阵，输出</font>”YES”，<font>否则输出“</font><font>NO</font><font>”。</font><br /></p>","[{""input"": ""3\n1 2 3\n4 5 6\n0 12 8"", ""output"": ""NO""}, {""input"": ""3\n1 2 3\n0 1 2\n0 0 1"", ""output"": ""YES""}]","45ff0627ed45231a659fee0da0677bfc","#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+#define MAXN 15
+
+int n;
+int mat[MAXN][MAXN];
+
+int main() {
+	scanf(""%d"", &n);
+	for (int i = 1; i <= n; ++i) {
+		for (int j = 1; j <= n; ++j) scanf(""%d"", &mat[i][j]);
+	}
+
+	int f = 1;
+	for (int i = 1; i <= n; ++i) {
+		for (int j = 1; j < i; ++j) if (mat[i][j]) f = 0; 
+	}
+	if (f) puts(""YES"");
+	else puts(""NO"");
+	return 0;
+}","C"
+"284","求矩阵各行元素之和。","<p><font>输入</font>2<font>个正整数</font><font>m</font><font>和</font><font>n</font><font>（</font><font>1&lt;=m&lt;=6,1&lt;=n&lt;=6</font><font>），然后输入矩阵</font><font>a</font><font>（</font><font>m</font><font>行</font><font>n</font><font>列）中的元素，分别求出各行元素之和，并输出。试编写相应程序。</font><br /></p>","<p><font>输入</font>2<font>个正整数</font><font>m</font><font>和</font><font>n</font><font>（</font><font>1&lt;=m&lt;=6,1&lt;=n&lt;=6</font><font>），然后输入矩阵</font><font>a</font><font>（</font><font>m</font><font>行</font><font>n</font><font>列）中的元素，矩阵中的元素均为整数。</font><br /></p>","<p>依次输出各行元素之和，也是整数形式。</p>","[{""input"": ""2 4\n1 2 3 4\n4 5 6 7"", ""output"": ""10 22""}]","5a7f58d3b3ab192b723e97c70e8ab64e","#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+#define MAXN 15
+
+int n, m;
+int mat[MAXN][MAXN];
+
+int main() {
+	scanf(""%d %d"", &n, &m);
+	for (int i = 1; i <= n; ++i) {
+		int sum = 0;
+		for (int j = 1; j <= m; ++j) {
+			scanf(""%d"", &mat[i][j]);
+			sum += mat[i][j];
+		}
+		if (i == 1) printf(""%d"", sum);
+		else printf("" %d"", sum);
+	}
+	return 0;
+}","C"
+"285","找鞍点","<p><font>输入</font>1<font>个整数</font><font>n</font><font>（</font><font>1&lt;=n&lt;=6</font><font>）和</font><font>n</font><font>阶方阵</font><font>a</font><font>中的元素，假设方阵</font><font>a</font><font>最多有</font><font>1</font><font>个鞍点，如果找到</font><font>a</font><font>的鞍点，就输出其下标，否则，输出“</font><font>NO</font><font>”。鞍点的元素值在该行上最大，该列上最小，试编写相应程序。</font><br /></p>","<p><font>输入</font>1<font>个整数</font><font>n</font><font>（</font><font>1&lt;=n&lt;=6</font><font>）和</font><font>n</font><font>阶方阵</font><font>a</font><font>中的元素，元素为整数形式</font><br /></p>","<p><font>如果找到</font><font>a</font><font>的鞍点，就输出其下标，否则，输出“</font><font>NO</font><font>”.</font><br /></p>","[{""input"": ""3\n1 2 3\n4 5 6\n7 8 9"", ""output"": ""0 2""}]","1c1e8758fd4057a0e88b0a55c1c9dc87","#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+#define MAXN 15
+
+int n;
+int mat[MAXN][MAXN];
+
+int main() {
+	scanf(""%d"", &n);
+  scanf(""%d"", &n);
+	for (int i = 1; i <= n; ++i) {
+		for (int j = 1; j <= n; ++j) {
+			scanf(""%d"", &mat[i][j]);
+		}
+	}
+
+	int chk = 0;
+	for (int i = 1; i <= n; ++i) {
+		for (int j = 1; j <= n; ++j) {
+			int f = 1;
+			for (int k = 1; k <= n; ++k) if (k != i && mat[k][j] < mat[i][j]) f = 0;
+			for (int k = 1; k <= n; ++k) if (k != j && mat[i][k] > mat[i][j]) f = 0;
+			if (f) printf(""%d %d\n"", i - 1, j - 1), chk = 1;
+		}
+	}
+	if (!chk) puts(""NO"");
+	return 0;
+}","C"
+"291","拆分实数的整数与小数部分","<p style=""text-align: left;"">本题要求实现一个拆分实数的整数与小数部分的简单函数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">void splitfloat( float x, int *intpart, float *fracpart);</p><p style=""text-align: left;"">其中x是被拆分的实数（0≤x&lt;10000），*intpart和*fracpart分别是将实数x拆分出来的整数部分与小数部分。</p><p>请实现函数接口，并在主函数中调用它。</p>","<p>一行一个浮点数x。<br /></p>","<p>一行两个数，分别表示x的整数部分和小数部分。（小数保留三位小数）<br /></p>","[{""input"": ""2.718"", ""output"": ""2 0.718""}]","a2ee28c77030e598888c31b8bc41f375","#include <stdio.h>
+#include <math.h>
+int n,m,k,t;
+void splitfloat( float x, int *intpart, float *fracpart )
+{
+	*intpart = (int)(floor)(x);
+	*fracpart = x - *intpart;
+}
+int main()
+{
+	int i,j;
+	float x;
+	scanf(""%f"",&x);
+	int ret1;
+	float ret2;
+	splitfloat( x, &ret1, &ret2 );
+	printf(""%d %.3f\n"", ret1,ret2);	
+	return 0;
+}","C"
+"292","在数组中查找指定元素","<p style=""text-align: left;"">本题要求实现一个在数组中查找指定元素的简单函数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int search( int list[], int n, int x );</p><p style=""text-align: left;"">其中list[]是用户传入的数组；n（≥0）是list[]中元素的个数；x是待查找的元素。如果找到</p><p style=""text-align: left;"">则函数search返回相应元素的最小下标（下标从0开始），否则返回−1。</p>","<p>第一行一个整数n。</p><p>接下来一行n个整数代表数组a。</p><p>最后一行一个整数表示要查找的元素x。</p>","<p>输出下标或-1。<br /></p>","[{""input"": ""5\n1 2 2 5 4\n2\n"", ""output"": ""1""}, {""input"": ""5\n1 2 2 5 4\n0\n"", ""output"": ""-1""}]","4dab22a30a637f5b976553bf89d45a08","#include <stdio.h>
+#include <math.h>
+int n,m,k,t;
+int a[1010];
+int search(int list[],int n,int x)
+{
+	for(int i=0;i<n;i++)
+	{
+		if(x==list[i])
+		{
+			return i;
+		}
+	}
+	return -1;
+}
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	for(i=0;i<n;i++)
+	{
+		scanf(""%d"",&a[i]);
+	}
+	int x;
+	scanf(""%d"",&x);
+	printf(""%d\n"",search(a,n,x));
+	return 0;
+}","C"
+"293","数组循环右移","<p style=""text-align: left;"">本题要求实现一个对数组进行循环右移的简单函数：一个数组a中存有n（&gt;0）个整数，将每个整数循环向右移m（≥0）个位置，即将a中的数据由（a​0​​a​1​​⋯a​n−1​​）变换为（a​n−m​​⋯a​n−1​​a​0​​a​1​​⋯a​n−m−1​​）（最后m个数循环移至最前面的m个位置）。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int ArrayShift( int a[], int n, int m );</p><p style=""text-align: left;"">其中a[]是用户传入的数组；n是数组的大小；m是右移的位数。函数ArrayShift须将循环右移后的数组仍然存在a[]中。</p>","<p style=""text-align: left;"">第一行两个整数n和m。</p><p style=""text-align: left;"">接下来一行n个整数，代表数组a。</p>","<p>一行n个整数，代表循环右移后的数组a。<br /></p>","[{""input"": ""6 2\n1 2 3 4 5 6\n"", ""output"": ""5 6 1 2 3 4""}]","6ee0d05159aecb8972afaf547032bc05","#include <stdio.h>
+
+int n,m,k,t;
+int a[1010];
+int ArrayShift( int a[], int n, int m )
+{
+	int b[1010];
+	for(int i=0;i<n;i++)b[i]=a[i];
+	for(int i=0;i<n;i++)
+	{
+		a[i]=b[(i-m%n+n)%n];
+	}
+}
+int main()
+{
+	int i,j;
+	scanf(""%d%d"",&n,&m);
+	for(i=0;i<n;i++)
+	{
+		scanf(""%d"",&a[i]);
+	}
+	ArrayShift(a,n,m);
+	for(i=0;i<n;i++)
+	{
+		printf(""%d%c"",a[i],"" \n""[i==n-1]);
+	}
+}","C"
+"294","报数","<p style=""text-align: left;"">报数游戏是这样的：有n个人围成一圈，按顺序从1到n编好号。从第一个人开始报数，报到m（&lt;n）的人退出圈子；下一个人从1开始报数，报到m的人退出圈子。如此下去，直到留下最后一个人。</p><p style=""text-align: left;"">本题要求编写函数，给出每个人的退出顺序编号。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">void CountOff( int n, int m, int out[] );</p><p style=""text-align: left;"">其中n是初始人数；m是游戏规定的退出位次（保证为小于n的正整数）。函数CountOff将每个人的退出顺序编号存在数组out[]中。因为C语言数组下标是从0开始的，所以第i个位置上的人是第out[i-1]个退出的。</p>","<p>一行两个整数n和m。<br /></p>","<p>一行n个整数，代表依次退出的人的编号。<br /></p>","[{""input"": ""11 3"", ""output"": ""4 10 1 7 5 2 11 9 3 6 8""}]","988e7dbcc4f5faea4354203cb82f1482","#include <stdio.h>
+#define MAXN 1010
+int n,m,k,t;
+
+void CountOff( int n, int m, int out[] )
+{
+	int per[MAXN]={0};
+	int cur=n,pos=1;
+	while(cur--)
+	{
+		int cnt=m;
+		while(1)
+		{
+			if(!per[pos])cnt--;
+			if(!cnt)break;
+			pos++;
+			if(pos>n)pos=1;
+		}
+		per[pos]=1;
+		out[pos-1]=n-cur;
+	}
+}
+int main()
+{
+	int i,j;
+   	int out[MAXN];
+
+    	scanf(""%d %d"", &n, &m);
+    	CountOff( n, m, out );   
+    	for ( i = 0; i < n; i++ )
+        	printf(""%d "", out[i]);
+	printf(""\n"");
+	return 0;
+}","C"
+"295","使用函数实现字符串部分复制","<p style=""text-align: left;"">本题要求编写函数，将输入字符串t中从第m个字符开始的全部字符复制到字符串s中。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">void strmcpy( char *t, int m, char *s );</p><p style=""text-align: left;"">函数strmcpy将输入字符串char *t中从第m个字符开始的全部字符复制到字符串char *s中。若m超过输入字符串的长度，则结果字符串应为空串。</p>","<p>第一行一个整数m。</p><p>第二行一个字符串t。</p>","<p>一个字符串s。<br /></p>","[{""input"": ""7\nhappy new year\n"", ""output"": ""new year""}]","43f20450615b45df9fc34203cf7a429b","#include <stdio.h>
+#include <string.h>
+#define MAXN 20
+
+void strmcpy( char *t, int m, char *s )
+{
+	int len=strlen(t);
+	for(int i=m;i<len;i++)
+	{
+		s[i-m]=t[i];
+	}
+	if(m<=len)s[len-m]=0;
+	else s[0]=0;
+}
+void ReadString( char s[] ); /* 由裁判实现，略去不表 */
+
+int main()
+{
+    char t[MAXN], s[MAXN];
+    int m;
+
+    scanf(""%d\n"", &m);
+    m--;
+    gets(t);
+    strmcpy( t, m, s );
+    printf(""%s\n"", s);
+
+    return 0;
+}","C"
+"296","删除字符","<p style=""text-align: left;"">本题要求实现一个删除字符串中的指定字符的简单函数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">void delchar( char *str, char c );</p><p style=""text-align: left;"">其中char *str是传入的字符串，c是待删除的字符。函数delchar的功能是将字符串str中出现的所有c字符删除。</p>","<p>第一行一个字符c。</p><p>第二行一个字符串str。</p>","<p>一行一个字符串，表示字符串str删除字符c后的字符串。<br /></p>","[{""input"": ""a\nhappy new year\n"", ""output"": ""hppy new yer""}]","a34f473b4292dafc539df8fa5bec652e","#include <stdio.h>
+#define MAXN 20
+
+void delchar( char *str, char c );
+void ReadString( char s[] ); /* 由裁判实现，略去不表 */
+
+int main()
+{
+    char str[MAXN], c;
+
+    scanf(""%c"", &c);
+    getchar();
+    ReadString(str);
+    delchar(str, c);
+    printf(""%s\n"", str);
+
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+void ReadString( char s[] )
+{
+	gets(s);
+}
+
+void delchar( char *str, char c )
+{
+	for(int i=0;str[i];i++)
+	{
+		if(str[i]==c)
+		{
+			for(int j=i;str[j];j++)
+			{
+				str[j]=str[j+1];
+			}
+			i--;
+		}
+	}
+}","C"
+"297","字符串排序","<p>本题要求编写程序，读入5个字符串，按由小到大的顺序输出。<br /></p>","<p>输入为由空格分隔的5个非空字符串，每个字符串不包括空格、制表符、换行符等空白字符，长度小于80。<br /></p>","<p style=""text-align: left;"">按照以下格式输出排序后的结果：</p><p style=""text-align: left;"">After sorted:</p><p style=""text-align: left;"">每行一个字符串</p>","[{""input"": ""red yellow blue green white"", ""output"": ""After sorted:\nblue\ngreen\nred\nwhite\nyellow""}]","867ed10058ca04612b74cf1cdafaabdd","#include <stdio.h>
+#include <string.h>
+int n,m,k,t;
+char a[5][100];
+char temp[100];
+int main()
+{
+	int i,j;
+	for(i=0;i<5;i++)
+	{
+		scanf(""%s"",a[i]);
+	}
+	for(i=0;i<5;i++)
+	{
+		for(j=0;j<5-i-1;j++)
+		{
+			if(strcmp(a[j],a[j+1])>0)
+			{
+				strcpy(temp,a[j]);
+				strcpy(a[j],a[j+1]);
+				strcpy(a[j+1],temp);
+			}
+		}
+	}
+	puts(""After sorted:"");
+	for(i=0;i<5;i++)
+	{
+		printf(""%s\n"",a[i]);
+	}
+	return 0;
+}","C"
+"298","判断回文字符串","<p style=""text-align: left;"">本题要求编写函数，判断给定的一串字符是否为“回文”。所谓“回文”是指顺读和倒读都一样的字符串。如“XYZYX”和“xyzzyx”都是回文。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">bool palindrome( char *s );</p><p style=""text-align: left;"">函数palindrome判断输入字符串char *s是否为回文。若是则返回true，否则返回false。</p>","<p>一行一个字符串（行末有换行符）。<br /></p>","<p>输出一行。若是回文，输出‘Yes’，否则输出‘No’。（不包括引号）<br /></p>","[{""input"": ""thisistrueurtsisiht"", ""output"": ""Yes""}]","c5a831287b793d91a522fc86541d4b2c","#include <stdio.h>
+#include <string.h>
+
+#define MAXN 20
+
+int palindrome( char *s );
+
+int main()
+{
+    char s[MAXN];
+
+    scanf(""%s"", s);
+    if ( palindrome(s) )
+        printf(""Yes\n"");
+    else
+        printf(""No\n"");
+
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+int palindrome( char *s )
+{
+	int len=strlen(s);
+	for(int i=0;i<len/2;i++)
+	{
+		if(s[i] != s[len-1-i])
+			return 0;
+	}
+	return 1;
+}","C"
+"299","分类统计各类字符个数","<p style=""text-align: left;"">本题要求实现一个函数，统计给定字符串中的大写字母、小写字母、空格、数字以及其它字符各有多少。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">void StringCount( char *s );</p><p style=""text-align: left;"">其中char *s是用户传入的字符串。函数StringCount须在一行内按照</p><p style=""text-align: left;"">大写字母个数 小写字母个数 空格个数 数字个数 其它字符个数 (注： 换行符也算字符）</p><p style=""text-align: left;"">的格式输出。</p>","<p>若干行字符串<br /></p>","<p>一行5个整数。<br /></p>","[{""input"": ""aZ&*?\n093 Az"", ""output"": ""2 2 1 3 4""}]","b4b731fde35d6ff6ce09b65751f18b31","#include <stdio.h>
+#define MAXS 15
+
+void StringCount( char *s );
+void ReadString( char *s ); /* 由裁判实现，略去不表 */
+
+int main()
+{
+    char s[MAXS];
+
+    ReadString(s);
+    StringCount(s);
+
+    return 0;
+}
+
+/* Your function will be put here */
+void ReadString( char *s )
+{
+	int cnt=0;
+	char now;
+	while((now=getchar())!=-1)
+	{
+		s[cnt++]=now;
+	}
+	s[cnt]=0;
+}
+void StringCount( char *s )
+{
+	int cnt[5]={0};
+	for(int i=0;s[i];i++)
+	{
+		if(s[i]>='A'&&s[i]<='Z')cnt[0]++;
+		else if(s[i]>='a'&&s[i]<='z')cnt[1]++;
+		else if(s[i]==' ')cnt[2]++;
+		else if(s[i]>='0'&&s[i]<='9')cnt[3]++;
+		else cnt[4]++;
+	}
+	for(int i=0;i<5;i++)
+		printf(""%d%c"",cnt[i],i==4?'\n':' ');
+}","C"
+"300","输出学生成绩","<p style=""text-align: left;"">本题要求编写程序，根据输入学生的成绩，统计并输出学生的平均成绩、最高成绩和最低成绩。</p><p style=""text-align: left;"">注意：使用动态内存分配来实现！！！</p>","<p>输入第一行首先给出一个正整数N，表示学生的个数。接下来一行给出N个学生的成绩，数字间以空格分隔。<br /></p>","<p style=""text-align: left;"">按照以下格式输出：</p><p style=""text-align: left;"">average =平均成绩</p><p style=""text-align: left;"">max =最高成绩</p><p style=""text-align: left;"">min =最低成绩</p><p style=""text-align: left;"">结果均保留两位小数。</p>","[{""input"": ""3\n85 90 95\n"", ""output"": ""average = 90.00\nmax = 95.00\nmin = 85.00\n""}]","a80115362fdf595434c4928fb389c03e","#include <stdio.h>
+#include <stdlib.h>
+
+int n,m,k,t;
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	int *a = (int *)malloc(sizeof(int) * n);
+	for(i=0;i<n;i++)
+		scanf(""%d"",&a[i]);
+	double avg=0,mx=0,mi=1e9;
+	for(i=0;i<n;i++)
+	{
+		avg += a[i];
+		if(mx<a[i])mx=a[i];
+		if(mi>a[i])mi=a[i];
+		//mx=max(mx,(double)a[i]);
+		//mi=min(mi,(double)a[i]);
+	}
+	printf(""average = %.2f\n"",avg/n);
+	printf(""max = %.2f\n"",mx);
+	printf(""min = %.2f\n"",mi);
+	return 0;
+}","C"
+"311","吃豆子（15分）","<p>给你一个数组，数组上的每个位置都有一定数量的豆子，现在吃豆人会进行若干次操作，每次操作给定一个坐标x，吃豆人会把位于坐标x上位置的豆子都吃掉，同时位于x位置右边的位置都会向左移动一格。具体来说，x+1位置上的豆子转移到x位置，x+2位置上的豆子转移到x+1位置，以此类推。</p><p>每次操作，如果吃豆人发现x位置上已经没豆子了，输出0，否则输出吃到的豆子数。</p>","<p>第一行两个整数n和m，分别表示数组长度和操作次数。（1&lt;=n,m&lt;=1000）</p><p>第二行有n个整数，代表初始每个位置上的豆子数d[i]。（1&lt;=d[i]&lt;=1000）</p><p>接下来m行，每行一个整数，代表该次操作的位置pos。（1&lt;=pos&lt;=n）</p>","<p>对于每次操作，输出一行，代表该次吃豆人吃到的豆子。<br /></p>","[{""input"": ""3 2\n2 3 1\n2\n3\n"", ""output"": ""3\n0\n""}]","a67f24c2db53f48aeca237baaa1a233e","#include <stdio.h>
+#include <assert.h>
+int n,m,k,t;
+int a[1010];
+int main()
+{
+	int i,j;
+	scanf(""%d%d"",&n,&m);
+	assert(n>=1 && n<=1000);
+	assert(m>=1 && m<=1000);
+	for(i=1;i<=n;i++)
+	{
+		scanf(""%d"",&a[i]);
+	}
+	while(m--)
+	{
+		int x;
+		scanf(""%d"",&x);
+		if(x>n)puts(""0"");
+		else
+		{
+			printf(""%d\n"",a[x]);
+			assert(a[x]>=1);
+			for(i=x;i<n;i++)
+				a[i]=a[i+1];
+			n--;
+		}
+	}
+	return 0;
+}","C"
+"312","复读机（15分）","<p>复读机就是可以把声音存储下来并且重复播放的一种机器。现在有一个复读机，它可以把你的输入保留信息输出。但是，这个复读机有一个毛病，它在某些时刻会重复当前的语句不止一遍，而在正常时刻只会复读一遍，现在请你输出复读后的语句。<br /></p>","<p>第一行一个整数n和m，分别表示有n个时刻复读机将重复不止一遍，m表示有m个语句。（1 &lt;= n&lt;= m &lt;= 100）</p><p>接下来n行每行两个整数t和c，表示在t时刻的语句重复c遍。（1 &lt;= t&lt;= m, 2 &lt;= c &lt;= 10）</p><p>接下来一行m个整数，第i个整数pi，表示第i个时刻输入的句子。（1 &lt;= pi &lt;=10）</p>","<p>若干个整数，每个整数后一个空格。<br /></p>","[{""input"": ""2 3\n1 2\n2 3\n1 2 3\n"", ""output"": ""1 1 2 2 2 3""}]","df0cd308f1e69b6d7a8e9a2fb6bea65b","#include <stdio.h>
+#include <assert.h>
+int a[110],b[110],c[110];
+int n,m;
+int main()
+{
+	int i,j;
+	scanf(""%d%d"",&n,&m);
+	assert(n>=1);assert(n<=m);assert(m<=100);
+	for(i=1;i<=n;i++)
+	{
+		scanf(""%d%d"",&a[i],&b[i]);
+		assert(a[i]>=1 && a[i]<=m);
+		assert(b[i]>=2 && b[i]<=10);
+		assert(a[i]>a[i-1]);
+	}
+	for(i=1;i<=m;i++)
+	{
+		scanf(""%d"",&c[i]);
+		assert(c[i]>=1 && c[i]<=10);
+	}
+	int pos=1;
+	for(i=1;i<=m;i++)
+	{
+		if(pos<=n && a[pos]==i)
+		{
+			for(j=1;j<=b[pos];j++)
+			{
+				printf(""%d "",c[i]);
+			}
+			pos++;
+		}
+		else printf(""%d "",c[i]);
+	}
+	puts("""");
+	return 0;
+}","C"
+"313","判断数据类型（10分）","<p>假设现在你要判断数据类型是否为int、long long、double，输入n个字符串，请你判断其代表的数据类型是什么，且输入的每个字符串保证是正数，且是这三种类型的一种。<br /></p>","<p>第一行一个整数n。（n&lt;=10）</p><p>接下来n行每行一个字符串s。(|s|&lt;=10)</p>","<p>对于每个字符串s，输出“int”或“long long”或“double”。<br /></p>","[{""input"": ""3\n12\n9999999999\n123.44\n"", ""output"": ""int\nlong long\ndouble\n""}]","7a4f606f3bbcdfb62afffb6931cfb4b3","#include <stdio.h>
+#include <assert.h>
+#include <string.h>
+int n,m,k,t;
+char a[110];
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	assert(n>=1&&n<=10);
+	while(n--)
+	{
+		int x=0;
+		long long y=0;
+		scanf(""%s"",a);
+		int len=strlen(a);
+		assert(len>=1&&len<=10);
+		int f=0;
+		for(i=0;a[i];i++)
+		{
+			if(a[i]=='.')f=1;
+			else
+			{
+				x=x*10+a[i]-'0';
+				y=y*10+a[i]-'0';
+			}
+		}
+		if(f)puts(""double"");
+		else if(x==y)puts(""int"");
+		else puts(""long long"");
+	}
+	return 0;
+}","C"
+"314","使用函数判断三角形（10分）","<p>给定n个可选的木棍长度，问是否能够选出3个构成三角形。</p><p>注意，你需要实现一个函数ok，来判断传入的三个边长能否构成三角形。</p><p><b>函数接口定义：</b></p><p>int isTriangle( int x, int y, int z);</p><p>传入三个边长参数x，y，z，是三角形返回1，否则0。</p>","<p>第一行一个整数n。（3&lt;=n&lt;=20）</p><p>第二行n个整数，代表木棍长度a[i]。(1&lt;=a[i]&lt;=10^8)</p>","<p>若能够选出3个构成三角形，输出最小的三角形周长，否则输出“No”。<br /></p>","[{""input"": ""3\n1 2 3\n"", ""output"": ""No""}, {""input"": ""3\n1 2 2\n"", ""output"": ""5""}]","4aac7552a50f872b7e5a752d94c3fd15","#include <stdio.h>
+int n,m,k,t;
+int a[30];
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	for(i=1;i<=n;i++)
+		scanf(""%d"",&a[i]);
+	for(i=1;i<=n;i++)
+	{
+		for(j=i;j<=n;j++)
+		{
+			if(a[i]>a[j])
+			{
+				int temp=a[j];
+				a[j]=a[i];
+				a[i]=temp;
+			}
+		}
+	}
+	for(i=1;i<=n-2;i++)
+		if(a[i]+a[i+1]>a[i+2])
+		{
+			printf(""%d\n"",a[i]+a[i+1]+a[i+2]);
+			break;
+		}
+	if(i>n-2)puts(""No"");
+	return 0;
+}","C"
+"315","使用函数求双阶乘（15分）","<p>双阶乘是一个数学概念，用n!!表示。正整数的双阶乘表示不超过这个正整数且与它有相同奇偶性的所有正整数乘积。</p><p>本题要求实现双阶乘函数fac(x)。</p><p><b>函数接口定义：</b></p><p>long long fac( int x );</p><p>其中x是用户传入的整型参数，返回双阶乘。</p>","<p>一行一个正整数n。（1&lt;=n&lt;=20，保证答案不超过long long范围）<br /></p>","<p>一行一个整数表示答案。(格式控制说明为‘%lld’)<br /></p>","[{""input"": ""4"", ""output"": ""8""}]","e90ce4cabae10862283fdd3a9f823477","#include <stdio.h>
+#include <assert.h>
+int n,m,k,t;
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	assert(n>=1 && n<=20);
+	long long ret=1;
+	for(i=n;i>=1;i-=2)
+	{
+		ret*=i;
+	}
+	printf(""%lld\n"",ret);
+	return 0;
+}","C"
+"316","映射（15分）","<p>给定两个长度为n的全排列a，b（全排列即长度为n的数组，且数组中的元素各不相同），对于第一个全排列的每个数a[i]，输出其在第二个全排列b中出现的位置。<br /></p>","<p>第一行一个整数n。（1&lt;=n&lt;=100）</p><p>第二行n个不同的正整数，表示全排列a。（1&lt;=a[i]&lt;=n）</p><p>第三行n个不同的正整数，表示全排列b。（1&lt;=b[i]&lt;=n）</p>","<p>一行n个整数，第i个数表示a[i]在全排列b中出现的位置。（以空格隔开，行末无空格）<br /></p>","[{""input"": ""3\n2 3 1\n1 3 2\n"", ""output"": ""3 2 1""}]","a2b51eebee55cfc16da50b81677287c6","#include <stdio.h>
+#include <assert.h>
+int n,m,k,t;
+int a[110],b[110];
+int pa[110],pb[110];
+int pos[110];
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	assert(n>=1 && n<=100);
+	for(i=1;i<=n;i++)
+	{
+		scanf(""%d"",&a[i]);
+		assert(a[i]>=1 && a[i]<=n);
+		assert(pa[a[i]]==0);
+		pa[a[i]]=1;
+	}
+	for(i=1;i<=n;i++)
+	{
+		scanf(""%d"",&b[i]);
+		assert(b[i]>=1 && b[i]<=n);
+		assert(pb[b[i]]==0);
+		pb[b[i]]=1;
+		pos[b[i]]=i;
+	}
+	for(i=1;i<=n;i++)
+		printf(""%d%c"",pos[a[i]],i==n?'\n':' ');
+	return 0;
+}","C"
+"317","歌唱比赛（10分）","<p>歌唱比赛有n个裁判(n&gt;=3)，每个裁判会给当前这位歌手打分为[1,10]之间的一个整数，最终这个选手的得分为：去掉一个最高分和一个最低分之后的平均分。</p><p>现在已知小华同学的最终得分p，但是n个裁判给的得分中恰好有一个丢失了，即小华只知道n-1个裁判给出的得分，现在请你帮小华判断他的最终得分是否是对的（即是否存在第n个裁判给出某个分数q满足小华的最终得分为p）？</p>","<p>第一行一个正整数n和一个浮点数p。（3&lt;=n&lt;=100，1&lt;=p&lt;=10）</p><p>第二行n-1个正整数a[i]，表示n-1个裁判给出的得分。（1&lt;=a[i]&lt;=10）</p>","<p>若小华的最终得分是对的，输出“Yes”，否则输出“No”。<br /></p>","[{""input"": ""4 2.5\n1 2 3\n"", ""output"": ""Yes""}]","24796fe4e94a301d7b89cd5d9de77f92","#include <stdio.h>
+#include <assert.h>
+#include <math.h>
+int n,m,k,t;
+int a[110];
+int main()
+{
+	int i,j;
+	double p;
+	scanf(""%d%lf"",&n,&p);
+	assert(n>=3 && n<=100);
+	assert(p>=1 && p<=10);
+	for(i=1;i<n;i++)
+	{
+		scanf(""%d"",&a[i]);
+		assert(a[i]>=1 && a[i]<=10);
+	}
+	for(i=1;i<=10;i++)
+	{
+		a[n]=i;
+		int mi=1e9,ma=0;
+		int sum=0;
+		for(j=1;j<=n;j++)
+		{
+			if(mi>a[j])mi=a[j];
+			if(ma<a[j])ma=a[j];
+			sum+=a[j];
+		}
+		sum=sum-mi-ma;
+		double cur = 1.0 * sum/(n-2);
+		if(fabs(cur-p)<=1e-5)break;
+	}
+	if(i<=10)puts(""Yes"");
+	else puts(""No"");
+	return 0;
+}","C"
+"318","矩阵连乘（10分）","<p style=""text-align: start;"">矩阵的幂A^k = A * A * ... * A，其中两个矩阵A、B​的乘积会产生一个新矩阵C，且$C_{ij} = \sum_{k=1}^{m}A_{ik}*B_{kj}$​，其中矩阵A是一个n * m的数组，矩阵B的大小是一个m * t的数组。</p><p style=""text-align: start;"">现在给定一个方阵A和一个整数k，求A^k。</p>","<p style=""text-align: start;"">第一行两个整数n、k。$ (1&lt;=n、k&lt;=5) $</p><p style=""text-align: start;"">接下来n行，每行n个整数，表示输入的矩阵A。​$(-3 &lt;= A_{ij} &lt;= 3)$</p>","<p>输出n行，每行n个整数，以空格分隔，表示A^k。（注意：每一行行末无空格）<br /></p>","[{""input"": ""2 2\n1 1\n1 1"", ""output"": ""2 2\n2 2""}]","f5be94b20d67ad1ed87545d736077967","#include <stdio.h>
+#include <assert.h>
+int n,m,k,t;
+int a[5][5],b[5][5],c[5][5];
+void mul()
+{
+	for(int i=0;i<n;i++)
+		for(int j=0;j<n;j++)
+			c[i][j]=0;
+	for(int i=0;i<n;i++)
+	{
+		for(int j=0;j<n;j++)
+		{
+			for(int k=0;k<n;k++)
+			{
+				c[j][k]+=a[j][i]*b[i][k];
+			}
+		}
+	}
+	for(int i=0;i<n;i++)
+		for(int j=0;j<n;j++)
+			a[i][j]=c[i][j];
+}
+int main()
+{
+	int i,j;
+	scanf(""%d%d"",&n,&k);
+	assert(n>=1 && n<=5);
+	assert(k>=1 && k<=5);
+	for(i=0;i<n;i++)
+		for(j=0;j<n;j++)
+		{
+			scanf(""%d"",&a[i][j]),b[i][j]=a[i][j];
+			assert(a[i][j]>=-3 && a[i][j]<=3);
+		}
+	k--;
+	while(k--)
+	{
+		mul();
+	}
+	for(i=0;i<n;i++)
+	{
+		for(j=0;j<n;j++)
+		{
+			printf(""%d%c"",a[i][j],j==n-1?'\n':' ');
+		}
+	}
+	return 0;
+}","C"
+"327","判断满足条件的三位数","<p style=""text-align: left;"">本题要求实现一个函数，统计给定区间内的三位数中有两位数字相同的完全平方数（如144、676）的个数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int search( int n );</p><p style=""text-align: left;"">其中传入的参数int n是一个三位数的正整数（最高位数字非0）。函数search返回[101, n]区间内所有满足条件的数的个数。</p>","<p>一行一个正整数n。（101&lt;=n&lt;=999）<br /></p>","<p>一个整数表示答案。<br /></p>","[{""input"": ""500"", ""output"": ""6""}]","fa8db9473c9e175997dd0a34c7509a1c","#include <stdio.h>
+#include <math.h>
+
+int search( int n );
+
+int main()
+{
+    int number;
+
+    scanf(""%d"",&number);
+    printf(""%d\n"",search(number));
+		
+    return 0;
+}
+
+
+/* 你的代码将被嵌在这里 */
+
+int search(int n)
+{
+	int ret=0;
+	for(int x=11;x*x<=n;x++)
+	{
+		int y=x*x;
+		int a=y%10,b=y/10%10,c=y/100%10;
+		if(a==b||b==c||a==c)ret++;
+	}
+	return ret;
+}","C"
+"328","递归求阶乘和","<p style=""text-align: left;"">本题要求实现一个计算非负整数阶乘的简单函数，并利用该函数求1!+2!+3!+...+n!的值。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">double fact( int n );</p><p style=""text-align: left;"">double factsum( int n );</p><p style=""text-align: left;"">函数fact应返回n的阶乘，建议用递归实现。函数factsum应返回1!+2!+...+n!的值。题目保证输入输出在双精度范围内。</p>","<pre><code>一行一个非负整数<span>n</span>。（<span>n &gt;= 0</span>）</code></pre>","<p>第一行输出fact(n)的值。</p><p>第二行输出factsum(n)的值。（两个数均保留0位小数）</p>","[{""input"": ""10"", ""output"": ""3628800\n4037913""}]","e8f40b37194828aae16fdacd85b26e14","#include <stdio.h>
+
+double fact( int n );
+double factsum( int n );
+
+int main()
+{
+    int n;
+
+    scanf(""%d"",&n);
+    printf(""%.0f\n"", fact(n));
+    printf(""%.0f\n"", factsum(n));
+		
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+double fact(int n)
+{
+	double ret=1;
+	for(int i=1;i<=n;i++)
+	{
+		ret*=i;
+	}
+	return ret;
+}
+
+double factsum(int n)
+{
+	double ret=0,cur=1;
+	for(int i=1;i<=n;i++)
+	{
+		cur*=i;
+		ret+=cur;
+	}
+	return ret;
+}","C"
+"329","递归实现指数函数","<p style=""text-align: left;"">本题要求实现一个计算x^​n​​（n≥1）的函数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">double calc_pow( double x, int n );</p><p style=""text-align: left;"">函数calc_pow应返回x的n次幂的值。建议用递归实现。题目保证结果在双精度范围内。</p>","<p>一行两个数，实数x和整数n。(n&gt;=1)<br /></p>","<p>一行一个数表示答案。（保留0位小数）<br /></p>","[{""input"": ""2 3"", ""output"": ""8""}]","62c67a3a580bd2bf68158df3e50a109d","#include <stdio.h>
+
+double calc_pow( double x, int n );
+
+int main()
+{
+    double x;
+    int n;
+
+    scanf(""%lf %d"", &x, &n);
+    printf(""%.0f\n"", calc_pow(x, n));
+
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+double calc_pow(double x,int n)
+{
+	if(n==0)return 1;
+	return x*calc_pow(x,n-1);
+}","C"
+"330","递归求简单交错幂级数的部分和","<p style=""text-align: left;"">本题要求实现一个函数，计算下列简单交错幂级数的部分和：</p><p style=""text-align: left;"">f(x,n)=x−x^​2​​+x^​3​​−x^​4​​+⋯+(−1)^(n−1)*​​x^​n​​</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">double fn( double x, int n );</p><p style=""text-align: left;"">其中题目保证传入的n是正整数，并且输入输出都在双精度范围内。函数fn应返回上述级数的部分和。建议尝试用递归实现。</p>","<p>一行两个数，实数x和正整数n。<br /></p>","<p>一行一个数表示fn(x,n)的值。（保留两位小数）<br /></p>","[{""input"": ""0.5 12"", ""output"": ""0.33""}]","5a2579cb7ccf2762bac4602d1887e7d9","#include <stdio.h>
+
+double fn( double x, int n );
+
+int main()
+{
+    double x;
+    int n;
+
+    scanf(""%lf %d"", &x, &n);
+    printf(""%.2f\n"", fn(x,n));
+
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+double fn(double x,int n)
+{
+	if(n==1)return x;
+	return -x*fn(x,n-1) + x;
+}","C"
+"331","递归计算Ackermenn函数","<p style=""text-align: left;"">本题要求实现Ackermenn函数的计算，其函数定义如下：</p><p style=""text-align: left;""><img alt=""图片.png"" src=""/public/upload/aa5ccdd053.png"" width=""564"" height=""87"" /><br /></p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int Ack( int m, int n );</p><p style=""text-align: left;"">其中m和n是用户传入的非负整数。函数Ack返回Ackermenn函数的相应值。题目保证输入输出都在长整型</p>","<p>一行两个非负整数m和n。<br /></p>","<p>一行一个数表示Ack(m,n)的答案。<br /></p>","[{""input"": ""2 3"", ""output"": ""9""}]","64f1b9ed65c2ca45d7f74e9750ab3408","#include <stdio.h>
+
+int Ack( int m, int n );
+
+int main()
+{
+    int m, n;
+
+    scanf(""%d %d"", &m, &n);
+    printf(""%d\n"", Ack(m, n));
+
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+int Ack(int m,int n)
+{
+	if(m==0)return n+1;
+	if(n==0 && m>0)return Ack(m-1,1);
+	if(m>0 && n >0)return Ack(m-1,Ack(m,n-1));
+}","C"
+"332","递归求Fabonacci数列","<p style=""text-align: left;"">本题要求实现求Fabonacci数列项的函数。Fabonacci数列的定义如下：</p><p style=""text-align: left;"">f(n)=f(n−2)+f(n−1) (n≥2)，其中f(0)=0，f(1)=1。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int f( int n );</p><p style=""text-align: left;"">函数f应返回第n个Fabonacci数。题目保证输入输出在长整型范围内。建议用递归实现。</p>","<p>一行一个非负整数n。<br /></p>","<p>一行一个数表示f(n)的值。<br /></p>","[{""input"": ""6"", ""output"": ""8""}]","57251acd850bc5a39880104418be365b","#include <stdio.h>
+
+int f( int n );
+
+int main()
+{
+    int n;
+
+    scanf(""%d"", &n);
+    printf(""%d\n"", f(n));
+
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+int f(int n)
+{
+	if(n<=1)return n;
+	return f(n-1)+f(n-2);
+}","C"
+"333","十进制转换二进制","<p style=""text-align: left;"">本题要求实现一个函数，将自然数n转换为二进制后输出。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">void dectobin( int n );</p><p style=""text-align: left;"">函数dectobin应在一行中打印出二进制的n。建议用递归实现。</p>","<p>一行一个自然数n。<br /></p>","<p>一行一个字符串表示二进制的n。<br /></p>","[{""input"": ""10"", ""output"": ""1010""}]","bbab4ddcb5859bdc177db73744c9fe91","#include <stdio.h>
+
+void dectobin( int n );
+
+int main()
+{
+    int n;
+
+    scanf(""%d"", &n);
+    dectobin(n);
+
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+void dectobin(int n)
+{
+	if(n==0)
+	{
+		printf(""0"");
+		return;
+	}
+	if(n/2!=0)dectobin(n/2);
+	printf(""%d"",n%2);
+}","C"
+"334","递归实现顺序输出整数","<p style=""text-align: left;"">本题要求实现一个函数，对一个整数进行按位顺序输出。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">void printdigits( int n );</p><p style=""text-align: left;"">函数printdigits应将n的每一位数字从高位到低位顺序打印出来，每位数字占一行。</p>","<p>一行一个整数n。<br /></p>","<p>输出若干行，每行一个数字。<br /></p>","[{""input"": ""12345"", ""output"": ""1\n2\n3\n4\n5""}]","6856476d482c109791f60db508393c42","#include <stdio.h>
+
+void printdigits( int n );
+
+int main()
+{
+    int n;
+	
+    scanf(""%d"", &n);
+    printdigits(n);
+
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */
+void printdigits(int n)
+{
+	if(n<=9)
+	{
+		printf(""%d\n"",n);
+		return;
+	}
+	printdigits(n/10);
+	printf(""%d\n"",n%10);
+}","C"
+"335","递归统计素数个数","<p>输入n（n&lt;10）个整数，统计其中素数的个数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">int countPrime( int n );</p><p style=""text-align: left;"">函数countPrime应返回输入前n个数中素数个数。</p>","<p>第一行一个正整数n。（1&lt;=n&lt;10）</p><p>第二行n个正整数a[1..n]。（1&lt;=a[i]&lt;=1000）</p>","<p>一行一个整数表示答案。<br /></p>","[{""input"": ""3\n2 3 101\n"", ""output"": ""3""}]","f6b22a59df7cebf3d81c14b06ff388a8","#include <stdio.h>
+int n,m,k,t;
+int a[11];
+int countPrime(int x)
+{
+	if(x<=0)return 0;
+	int ret=1;
+	if(a[x]<=1)ret=0;
+	for(int i=2;i*i<=a[x];i++)
+	{
+		if(a[x]%i==0)
+		{
+			ret=0;
+			break;
+		}
+	}
+	return ret+countPrime(x-1);
+}
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	for(i=1;i<=n;i++)scanf(""%d"",&a[i]);
+	printf(""%d\n"",countPrime(n));
+	return 0;
+}","C"
+"336","三角形面积","<p>三角形面积为</p><p><img alt=""图片.png"" src=""/public/upload/71c0f4af56.png"" width=""554"" height=""27"" /><br /></p><p></p><p>其中a、b、c分别是三角形的3条边。请分别定义计算s和area的宏，再使用函数实现。比较两者在形式上和使用上的区别。</p>","<p>一行三个整数分别表示三角形的3条边。<br /></p>","<p>一行一个实数表示三角形的面积。（保留两位小数）<br /></p>","[{""input"": ""3 4 5"", ""output"": ""6.00""}]","f38b17fcd95c638f298f8b7993b7ea1d","#include <stdio.h>
+#include <math.h>
+#define s ((x+y+z)/2)
+#define area(x,y,z) sqrt((s)*(s-x)*(s-y)*(s-z))
+int n,m,k,t;
+int main()
+{
+	int i,j;
+	double x,y,z;
+	scanf(""%lf%lf%lf"",&x,&y,&z);
+	printf(""%.2f\n"",area(x,y,z));
+	return 0;
+}","C"
+"337","时间换算","<p>本题要求编写程序，以<code>hh:mm:ss</code>的格式输出某给定时间再过<code>n</code>秒后的时间值（超过23:59:59就从0点开始计时）。<br /></p>","<p>输入在第一行中以<code>hh:mm:ss</code>的格式给出起始时间，第二行给出整秒数<font>n</font>。<br /></p>","<p>输出在一行中给出<code>hh:mm:ss</code>格式的结果时间。<br /></p>","[{""input"": ""11:59:40\n30"", ""output"": ""12:00:10""}]","cb7e6a33ae3c9a19eb4c3606d9c0d0a0","#include<stdio.h>
+#include<math.h>
+int main(){
+    int a,b,c,d;
+    int a1,b1,c1;
+    scanf(""%d:%d:%d"",&a,&b,&c);
+    scanf(""%d"",&d);
+    c1=(c+d)%60;
+    b1=(b+(c+d)/60)%60;
+    a1=(a+(b+(c+d)/60)/60)%24;
+    if(a1<10) printf(""0%d:"",a1);
+    else printf(""%d:"",a1);
+    if(b1<10) printf(""0%d:"",b1);
+    else printf(""%d:"",b1);
+    if(c1<10) printf(""0%d"",c1);
+    else printf(""%d"",c1);
+	return 0;
+}","C"
+"338","计算两个复数之积","<p>编写程序，利用结构变量求解两个复数之积 。<br /></p>","<p>分别输入四个个数代表第一个复数的实部和虚部和第二个复数的实部与虚部。</p>","<p>输出格式为   (a1+b1i) * (a2+b2i) = a + bi，a,b为计算出的复数积的实部与虚部。（注意空格）</p>","[{""input"": ""3 4 5 6"", ""output"": ""(3+4i) * (5+6i) = -9 + 38i""}]","bf046ede3fec9fc456a4014c4bbeedcf","#include<stdio.h>
+#include<math.h>
+struct d{
+	int a,b;
+};
+struct d a1,b1;
+int main(){
+    scanf(""%d%d%d%d"",&a1.a,&a1.b,&b1.a,&b1.b);
+    printf(""(%d+%di) * (%d+%di) = %d + %di"",a1.a,a1.b,b1.a,b1.b,a1.a*b1.a-a1.b*b1.b,a1.a*b1.b+a1.b*b1.a);
+	return 0;
+}","C"
+"339","平面向量加法","<p>输入两个二维平面向量 Vl = ( x l , y l) 和 V2 = ( x2 , y2 ) 的分量，计算并输出两个向量的和向量。试编写相应程序<br /></p>","<p>输入在一行中按照“<span></span><span></span>x​1​​<span></span><span></span>y​1​​<span></span><span></span>x​2​​<span></span><span></span>y​2​​”的格式给出两个二维平面向量<span></span><span></span>v​1​​=(x​1​​,y​1​​)和<span></span><span></span>v​2​​=(x​2​​,y​2​​)的分量<br /></p>","<p>在一行中按照<code>(x, y)</code>的格式输出和向量（逗号和y之间有空格），坐标输出小数点后一位（注意不能输出−0.0）。<br /></p>","[{""input"": ""3.5 -2.7 -13.9 8.7"", ""output"": ""(-10.4, 6.0)""}]","9a31d2a4f40cafbc7966f9426c922ddc","#include<stdio.h>
+#include<math.h>
+struct d{
+	float a,b;
+};
+struct d a1,b1;
+int main(){
+    scanf(""%f%f%f%f"",&a1.a,&a1.b,&b1.a,&b1.b);
+    float q=a1.a+b1.a;
+    float p=a1.b+b1.b;
+    printf(""(%.1f, %.1f)"",q,p); 
+	return 0;
+}","C"
+"340","查找书籍","<p>给定n本书的名称和定价，本题要求编写程序，查找并输出其中定价最高和最低的书的名称和定价。<br /></p>","<p>输入第一行给出正整数n（&lt;10），随后给出n本书的信息。每本书在一行中给出书名，即长度不超过30的字符串，随后一行中给出正实数价格。题目保证没有同样价格的书。<br /></p>","<p>在一行中按照“价格, 书名”的格式先后输出价格最高和最低的书。价格保留2位小数。<br /></p>","[{""input"": ""3\nProgramming in C\n21.5\nProgramming in VB\n18.5\nProgramming in Delphi\n25.0"", ""output"": ""25.00,Programming in Delphi\n18.50,Programming in VB""}]","94b7311c852eeed0f0306de195a94ab5","#include<stdio.h>
+#include<string.h>
+int main()
+{
+int n;
+scanf(""%d"",&n);
+getchar();
+	char str[10][50];
+	double num[10];
+	double num1[10];
+	for (int i=0;i<n;i++)
+	{
+char ch=getchar();
+int m=0;
+while (ch!='\n')
+{
+	str[i][m]=ch;
+	m=m+1;
+	ch=getchar();
+	
+}
+str[i][m]='\0';
+
+scanf(""%lf"",&num[i]);
+getchar();
+ 
+
+num1[i]=num[i];
+
+	
+	
+	
+}
+int sum=0;
+	 while (sum!=n-1)
+	 {
+	 	sum=0;
+	 
+	 for (int i=0;i<=n-2;i++)
+	 {
+	 	if (num[i]<num[i+1])
+	 	{
+	 		sum=sum+1;
+		 }
+		 else
+		 {
+		 	int t=num[i];
+		 	num[i]=num[i+1];
+		 	num[i+1]=t;
+		 }
+	  } 
+}
+for (int i=0;i<=n-1;i++)
+{
+	if (num1[i]==num[n-1])
+	printf(""%.2f,%s"",num1[i],str[i]);
+	
+ } 
+ printf(""\n"");
+ for (int i=0;i<=n-1;i++)
+{
+	if (num1[i]==num[0])
+	printf(""%.2f,%s"",num1[i],str[i]);
+	
+ } 
+	 
+return 0;
+}","C"
+"341","通讯录排序","<p>输入n个朋友的信息，包括姓名、生日、电话号码，本题要求编写程序，按照年龄从大到小的顺序依次输出通讯录。题目保证所有人的生日均不相同。<br /></p>","<p>输入第一行给出正整数n（&lt;10）。随后n行，每行按照“姓名 生日 电话号码”的格式给出一位朋友的信息，其中“姓名”是长度不超过10的英文字母组成的字符串，“生日”是<code>yyyymmdd</code>格式的日期，“电话号码”是不超过17位的数字及<code>+</code>、<code>-</code>组成的字符串。<br /></p>","<p>按照年龄从大到小输出朋友的信息，格式同输出<br /></p>","[{""input"": ""3\nzhang 19850403 13912345678\nwang 19821020 +86-0571-88018448\nqian 19840619 13609876543"", ""output"": ""wang 19821020 +86-0571-88018448\nqian 19840619 13609876543\nzhang 19850403 13912345678""}]","b0069fbcfd34dc8e37534592268bba47","#include<stdio.h>
+#include<math.h>
+struct d{
+	char c[11],d[31];
+	long long m;
+};
+struct d a[11],gd;
+int main(){
+    int n;
+    scanf(""%d\n"",&n);
+    for(int i=1;i<=n;i++){
+    	scanf(""%s %lld %s"",&a[i].c,&a[i].m,&a[i].d);
+	}
+	for(int i=1;i<=n;i++){
+		for(int j=i;j<=n;j++){
+			if(a[i].m>a[j].m){
+				gd=a[i];
+				a[i]=a[j];
+				a[j]=gd;
+			}
+		}
+	}
+	for(int i=1;i<=n;i++){
+		printf(""%s %lld %s"",a[i].c,a[i].m,a[i].d);
+		if(i!=n) printf(""\n"");
+	}
+	return 0;
+}","C"
+"342","按等级统计学生成绩","<p>输入n（n&lt;20）个学生的学号、姓名和成绩， 输出学生的成绩等级和不及格人数。每个学生的记录包括学号、姓名、成绩和等级，要求定义和调用函数 set_grade(), 根据学生成绩设置其等级，并统计不及格人数，等级设置：85-100 为 A , 70-84 为 B , 60-69 为 C , 0-59 为 D。 试编写相应程序。<br /></p>","<p>第一行输入学生人数n，接下来n行输入n个学生的学号 姓名 成绩<br /><br /></p>","<p>第一行输出不及格的人数   接下来逐行输出学号 姓名 等级。</p>","[{""input"": ""10\n31001 annie 85\n31002 bonny 75\n31003 carol 70\n31004 dan 84\n31005 susan 90\n31006 paul 69\n31007 pam 60\n31008 apple 50\n31009 nancy 100\n31010 bob 78"", ""output"": ""The count for failed (<60): 1\nThe grades:\n31001 annie A\n31002 bonny B\n31003 carol B\n31004 dan B\n31005 susan A\n31006 paul C\n31007 pam C\n31008 apple D\n31009 nancy A\n31010 bob B""}]","3684a96de3ae6da31197ffb709bef741","#include<stdio.h>
+#include<math.h>
+struct d{
+	char c[11],d;
+	long long m;
+	int q;
+};
+struct d a[11],gd;
+int main(){
+    int n,bjg=0;
+    scanf(""%d"",&n);
+    for(int i=1;i<=n;i++){
+    	scanf(""%lld %s %d"",&a[i].m,&a[i].c,&a[i].q);
+	}
+	for(int i=1;i<=n;i++){
+		if(a[i].q<60) bjg++,a[i].d='D';
+		else if(a[i].q<=69) a[i].d='C';
+		else if(a[i].q<=84) a[i].d='B';
+		else a[i].d='A';
+	}
+	printf(""The count for failed (<60): %d\nThe grades:\n"",bjg);
+	for(int i=1;i<=n;i++){
+		printf(""%lld %s %c"",a[i].m,a[i].c,a[i].d);
+		if(i!=n) printf(""\n"");
+	}
+	return 0;
+}","C"
+"359","凯撒加密","<p>凯撒加密，是一种古老的加密技术，是把条信息中的每个字母用字母表中固定距离（k）之后的那个字母代替。可先输入一个k，接着输入一个字符串（字符串全是小写的英文字母）。试着编写程序，将字符串中的字符进行K值凯撒加密。例如：k=2，字符 a 经过k值凯撒加密之后变为 c ，而字符 z 经过k值凯撒加密之后变为字符b。</p>","<p>先输入距离k值，接着输入将要加密的字符串。</p>","<p>输出k值凯撒加密之后的字符串</p>","[{""input"": ""5\nhello"", ""output"": ""mjqqt""}, {""input"": ""2\nzb"", ""output"": ""bd""}]","abf97544d27b36879ebdfda67df2818c","#include<stdio.h>
+
+int main(){
+		char a[1000];
+		int k;
+		scanf(""%d"",&k);
+		 
+		scanf(""%s"",a);
+		int i=0;
+		while(a[i]!='\0'){
+			a[i] = 'a'+(a[i]-'a'+k)%26;
+			i++;
+		}
+		printf(""%s"",a);
+	}","C"
+"360","数组合并输出","<p>给定两个数组，每个数组中的整数都是从小到大排列。设计一个方法，将两个数组合并到一起，并从大到小输出合并后的结果。试着编写程序实现。<br /></p>","<p>输入k为两个数组的大小，然后读取两个数组的元素。<br /><br /></p>","<p>从大到小输出合并好的数组</p>","[{""input"": ""5\n1 4 6 7 8\n2 3 5 6 9"", ""output"": ""9 8 7 6 6 5 4 3 2 1""}]","9a97d2b7eb1af9330ef4ad9c60142d80","#include<stdio.h>
+#include<stdlib.h>
+
+int main(){
+		int k;
+		scanf(""%d"",&k);
+ 		int a[k],b[k],c[2*k+1];
+		for(int i=0;i<k;i++){
+			scanf(""%d"",&a[i]);
+		}
+		for(int i=0;i<k;i++){
+			scanf(""%d"",&b[i]);
+		}
+		
+		int i=k-1,j=k-1,cnt=0;
+		while(i>=0&&j>=0){
+			if(a[i]>b[j]){
+				c[cnt++]=a[i--];
+			}
+			else{
+				c[cnt++]=b[j--];
+			}
+		}
+		while(i>=0){
+			c[cnt++]=a[i--];
+		}
+		while(j>=0){
+			c[cnt++]=b[j--];
+		}
+		for(int i=0;i<2*k;i++){
+			printf(""%d "",c[i]);
+		}
+
+return 0;
+}","C"
+"361","比较字符串的相似性","<p>输入字符串A，和输入字符串B，计算B和A 的相似情况，判断两个字符串是否相似，如果相似输出Yes否则输出No<br /></p>","<p>分别输入字符串A和B，第一行输入是A，第二行输入是B。</p>","<p>输出判定后的结果，如果相似输出Yes否则输出No。</p>","[{""input"": ""heloopoojdancdascd\nasdcdancdkaksjcd\n"", ""output"": ""No""}, {""input"": ""hello world\nHllo world"", ""output"": ""Yes""}]","f25992a526fbb7c643fbef1c32067d38","#include ""stdio.h""
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+ 
+int longest_common_substring(char *str1,char *str2)
+{
+	int str1len = strlen(str1);
+	int str2len = strlen(str2);
+	int i,j,index,max=0,num=0; 
+	int start;
+
+	for(i = 0; i < str1len; i++) 
+	{
+		for(j = 0; j < str2len; j++)
+		{
+			int start1=i;
+			int start2=j;
+			while((start1 <= str1len-1) && (start2 <= str2len-1) && (str1[start1++] == str2[start2++]))
+				num++;
+			if(num > max)
+			{
+				max=num;
+				start=i; 
+			} 
+			num=0;
+		}
+	}
+
+	return max;
+}
+ 
+int main()
+{ 			
+		char str1[1000],str2[1000];
+		gets(str1);
+		gets(str2);
+  
+		int len= longest_common_substring(str1,str2);
+		double sim;
+		sim = (double)len/strlen(str1);
+		if(sim>0.5){
+			printf(""Yes""); 
+		} 
+		else {
+			printf(""No"");
+		}
+		
+		return 0;    
+}","C"
+"362","单词排序","<p>输入一个字符串语句查看语句中的单词出现的次数，并按照出现的次数对单词从小到大排序<br /></p>","<p>输入一行包含多个单词的字符串语句A，每个单词用空格隔开。</p>","<p>按单词的次数从小到大输出对应的单词。</p>","[{""input"": ""white red red blue red"", ""output"": ""white blue red""}]","78609d6f2251e37ab7319a3719900537","#include<stdio.h>
+#include<stdlib.h>
+typedef struct{
+	char ch[100];
+	int num;
+}Sent; 
+ 
+int main(){
+	Sent count[100];
+	char ch[100];
+	int max=0,flag=1,cnt=0,i;
+	while(scanf(""%s"",ch)!=EOF){		 
+		flag=1;
+		for(i=0;i<cnt;i++){
+			if(strcmp(count[i].ch,ch)==0){
+				count[i].num++;
+				flag=0;
+			} 
+			if(max<count[i].num){
+				max=count[i].num;
+			}	
+		} 
+		
+		if(flag){
+			strcpy(count[i].ch,ch);
+			count[i].num=1;
+			cnt++;
+		}	
+	}
+
+	Sent temp;
+	for(int i=0;i<cnt-1;i++){
+		for(int k=0;k<cnt-i-1;k++){
+			if(count[k].num>count[k+1].num){
+				temp = count[k];
+				count[k]=count[k+1];
+				count[k+1]=temp;
+			}
+		}
+	}
+	for(int j=0;j<cnt;j++){
+		printf(""%s "",count[j].ch);
+	}
+	
+	return 0;
+}","C"
+"363","平面向量点积","<p>输入两个二维平面向量Vl = ( x1 , y1)和V2 = ( x2 , y2 )的分量，计算并输出两个向量的点积。试编写相应程序。<br /></p>","<p>输入在一行中按照“x​1​​y​1​​x​2​​y​2​​”的格式给出两个二维平面向量v​1​​=(x​1​​,y​1​​)和v​2​​=(x​2​​,y​2​​)的分量<br /></p>","<p>在一行中输出一个实数，保留3位小数。<br /></p>","[{""input"": ""3.5 -2.7 -13.9 8.7"", ""output"": ""-72.140""}]","2b0e3092fa991216502ba29bda7736d9","#include <stdio.h>
+int n,m,k,t;
+struct node
+{
+	double x,y;
+	double operator*(const node&p)const
+	{
+		return x*p.x+y*p.y;
+	}
+}a,b;
+int main()
+{
+	int i,j;
+	scanf(""%lf%lf%lf%lf"",&a.x,&a.y,&b.x,&b.y);
+	printf(""%.3f\n"",a*b);
+	return 0;
+}","C++"
+"364","看书计划","<p>小明看书有一个计划，他打算用n天的时间看完一本m页的书，并且小明看书时每一天看的页数都比前一天多（第一天可以看任意多页书），那么请你输出小明可能的所有看书的计划，输出按字典序排列（对于两种计划，先比较第一天看书页数，小的在前，如果相同，再比较第二天看书页数，以此类推，具体见样例）。<br /></p>","<p>一行两个整数n和m。（1 &lt;= n &lt;= n*(n+1)/2 &lt;= m &lt;= 100）<br /></p>","<p>若干行，每行n个整数，表示一个读书计划。（以空格分隔，行末无空格）<br /></p>","[{""input"": ""3 8"", ""output"": ""1 2 5\n1 3 4""}]","fe40133bfd8f988f28b8ec95fbb0b134","#include <stdio.h>
+#include <assert.h>
+int n,m,k,t;
+int num[110];
+void dfs(int x,int y,int z)
+{
+	if(!x)
+	{
+		if(y)return;
+		for(int i=n;i>=1;i--)
+		{
+			printf(""%d%c"",num[i],i==1?'\n':' ');
+		}
+		return;
+	}
+	for(int i=z+1;i<=y;i++)
+	{
+		num[x]=i;
+		dfs(x-1,y-i,i);
+	}
+}
+int main()
+{
+	int i,j;
+	scanf(""%d%d"",&n,&m);
+	assert(1<=n);
+	assert(n<=(n+1)*n/2);
+	assert((n+1)*n/2<=m);
+	assert(m<=100);
+	dfs(n,m,0);
+	return 0;
+}","C"
+"365","三维排序","<p>给定三维平面上的n个点，先按x轴从小到大排序，x轴相同的按y轴从小到大排序，x和y轴都相同的按z轴从小到大排序。<br /></p>","<p>第一行一个整数n。（1&lt;=n&lt;=100）</p><p>接下来n行，每行三个数x，y，z，表示三维空间中的一个点。（保证没有重合的两个点）</p>","<p>输出n行，每行三个数，表示排完序后的点集。<br /></p>","[{""input"": ""3\n3 4 5\n1 3 4\n1 3 1"", ""output"": ""1 3 1\n1 3 4\n3 4 5""}]","35539d74346ba47bd25588ea44d0d09c","#include <stdio.h>
+#include <assert.h>
+int n,m,k,t;
+struct node
+{
+	int x,y,z;
+	bool operator<(const node&p)const 
+	{
+		if(x!=p.x)return x<p.x;
+		if(y!=p.y)return y<p.y;
+		return z<p.z;
+	}
+}a[110],temp;
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	assert(n>=1 && n<=100);
+	for(i=1;i<=n;i++)
+	{
+		scanf(""%d%d%d"",&a[i].x,&a[i].y,&a[i].z);
+	}
+	for(i=1;i<=n;i++)
+	{
+		for(j=i+1;j<=n;j++)
+		{
+			if(a[j]<a[i])
+			{
+				temp=a[i];
+				a[i]=a[j];
+				a[j]=temp;
+			}
+		}
+	}
+	for(i=1;i<=n;i++)
+	{
+		if(i!=1)assert(a[i-1] < a[i]);
+		printf(""%d %d %d\n"",a[i].x,a[i].y,a[i].z);
+	}
+	return 0;
+}","C++"
+"366","兔子繁衍II","<p>小王家在第一年养了一只兔子（1岁），已知兔子刚出生时是1岁，3岁及以上的兔子每年会生出一只新兔子，但是兔子在10岁的时候会死去。请问第n年小王家一共有多少只兔子？<br /></p>","<p>一行一个整数n表示第n年。（1&lt;=n&lt;=35）<br /></p>","<p>一行一个整数表示答案。<br /></p>","[{""input"": ""10"", ""output"": ""53""}]","a9268e6701e816277b96ef21a02581d2","#include <stdio.h>
+int n,m,k,t;
+long long new_rabbit(int n)
+{
+	if(n==1)return 1;
+	long long ret=0;
+	for(int i=n-2;i>=n-8 && i>=1;i--)
+	{
+		ret+=new_rabbit(i);
+	}
+	return ret;
+}
+long long all_rabbit(int n)
+{
+	if(n==1)return 1;
+	long long ret=0;
+	for(int i=n;i>=n-8 && i>=1;i--)
+	{
+		ret+=new_rabbit(i);
+	}
+	return ret;
+}
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	printf(""%lld\n"",all_rabbit(n));
+	return 0;
+}","C"
+"383","输出月份英文名","<p>输入月份，输出对应的英文名称。要求用指针数组表示 12个月的英文名称。例如，输入5,输出May。试编写相应程序。<br /></p>","<p>输入一个正整数n</p>","<p>输出对应月份的英文表示，开头字母大写，如果输出月份过大或者过小则输出wrong input!</p>","[{""input"": ""5"", ""output"": ""May""}, {""input"": ""-1"", ""output"": ""wrong input!""}]","a9431561139c57bc9abcca2af864e07b","#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+#define maxn 10000
+
+const char* month[12]={""January"",""February"",""March"",""April"",
+""May"",""June"",""July"",""August"",""September"",
+""October"",""November"",""December""};
+
+int main(){
+#ifdef LOCAL
+    freopen(""data.in"",""r"",stdin);
+    freopen(""data.out"",""w"",stdout);
+#endif
+    int n;
+    scanf(""%d"",&n);
+    printf(""%s"",(1<=n&&n<=12)?month[n-1]:""wrong input!"");
+    return 0;
+}","C"
+"384","查找星期","<p>定义一个指针数组，将下表的星期信息组织起来，信息表中首字母大写，比如Monday，输入一个字符串，在表中查找，若存在，输出该字符串在表中的序号，否则输出 “wrong input!”，本题区分大小写。试编写相应程序<br /></p>","<p>输入一个英文字符串</p>","<p>输出查找结果，若存在则输出下标，否则输出wrong input!</p>","[{""input"": ""Tuesday"", ""output"": ""2""}, {""input"": ""today"", ""output"": ""wrong input!""}]","995985cbd5f76fcfc3e005379ef6d426","#include <stdio.h>
+#include <string.h>
+
+int main(){
+	char *weekday[7]={""Sunday"",""Monday"",""Tuesday"",""Wednesday"",""Thursday"",""Friday"",""Saturday""};
+	char string[20];
+	int i,count=0;
+	scanf(""%s"",string);
+	for(i=0;i<7;i++){
+		if(strcmp(string,weekday[i])==0){
+			printf(""%d"",i);
+			count ++;
+		}
+	}
+	
+	if(count==0){
+		printf(""wrong input!"");
+	}
+	return 0;
+}","C"
+"385","计算最长的字符串长度","<p>输入n（n&lt;lO)个字符串，输出其中最长字符串的有效长度（&lt;100）。要求自定义函数 int  max_len( char *s[]  ,  int n ),用于计算有m个元素的指针数组s中最长的字符串的长度。试编写相应程序 。<br /></p>","<p>输入正整数n（n&lt;10），接下来输入n个字符串</p>","<p>输出函数计算出的最长字符串的长度值</p>","[{""input"": ""4\nblue\nyellow\nred\ngreen"", ""output"": ""6""}]","b5a1414859302b3a50698f01453397bf","#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+#define maxn 10000
+
+int max_len(char s[][100],int n){
+    int max=0;
+    for(int i=0;i<n;i++)
+        max=(max<strlen(s[i]))?strlen(s[i]):max;
+    return max;
+}
+
+int main(){
+#ifdef LOCAL
+    freopen(""data.in"",""r"",stdin);
+    freopen(""data.out"",""w"",stdout);
+#endif
+    int n;
+    scanf(""%d"",&n);
+    char p[10][100];
+    for(int i=0;i<n;i++)
+        scanf(""%s"",p[i]);
+    printf(""%d"",max_len(p,n));
+    return 0;
+}","C"
+"386","字符串的拼接","<p>输入两个字符串，输出连接后的字符串。要求自定义函数 char *strcat (char *str1,char *str2),将字符串str2复制到字符串str1的末端，并且返回字符串s的首地址。试编写相应程序。<br /></p>","<p>输入两行字符串，str1和str2。<br /></p>","<p>p=strcat (char *str1,char *str2)，第一行输出p，第二行输出str1。<br /></p>","[{""input"": ""abc\ndef"", ""output"": ""abcdef\nabcdef""}]","5bd7176b428ddb489cbec101f48ae410","#include <stdio.h>
+
+char *strcat(char *str1,char *str2){
+	int i=0,j=0;
+	for(i=0;str1[i]!='\0';i++);
+	for(j=0;str2[j]!='\0';j++){
+		str1[i]=str2[j];
+		i++;
+	}
+	str1[i]='\0';
+	
+	return (str1);
+} 
+
+int main(){
+	char str1[800],str2[400];
+	scanf(""%s"",str1);
+	scanf(""%s"",str2);
+	
+	char *p;
+	p=strcat(str1,str2);
+	printf(""%s\n"",p);
+	printf(""%s"",str1);
+}","C"
+"391","指定位置输出字符串","<p style=""text-align: left;"">本题要求实现一个函数，对给定的一个字符串和两个字符，打印出给定字符串中从与第一个字符匹配的位置开始到与第二个字符匹配的位置之间的所有字符。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">char *match( char *s, char ch1, char ch2 );</p><p style=""text-align: left;"">函数match应打印s中从ch1到ch2之间的所有字符，并且返回ch1的地址。</p>","<p style=""text-align: left;"">第一行一个字符串s。（|s| &lt;= 10）</p><p style=""text-align: left;"">第二行两个字符ch1和ch2。</p>","<p style=""text-align: left;"">第一行输出<code>s</code>中从<code>ch1</code>到<code>ch2</code>之间的所有字符。</p><p style=""text-align: left;"">第二行输出s中从ch1开始到末尾的所有字符。</p>","[{""input"": ""program\nr g"", ""output"": ""rog\nrogram""}, {""input"": ""program\nz o"", ""output"": ""\n\n""}, {""input"": ""program\ng z\n"", ""output"": ""gram\ngram""}]","6937e5af2191cad13b6b54a068b839e9","#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+#define maxn 10000
+
+char *match(char *s,char ch1,char ch2){
+    int i1=0,i2=0;
+    int len=strlen(s);
+    for(i1=0;i1<len-1&&*(s+i1)!=ch1;i1++);
+    if(len-1==i1)
+        exit(0);
+    for(i2=i1+1;i2<len-1&&*(s+i2)!=ch2;i2++);
+    //printf(""i1=%d i2=%d\n"",i1,i2);
+    if(i2!=len-1){
+        for(int i=i1;i<=i2;i++)
+            putchar(*(s+i));
+        putchar('\n');
+    }
+    else
+        printf(""%s\n"",s+i1);
+    return s+i1;
+}
+
+int main(){
+#ifdef LOCAL
+    freopen(""data.in"",""r"",stdin);
+    freopen(""data.out"",""w"",stdout);
+#endif
+    char s[100];
+    scanf(""%s\n"",s);
+    char ch1,ch2;
+    scanf(""%c %c"",&ch1,&ch2);
+    char *p=match(s,ch1,ch2);
+    //printf(""s=%s\nch1%c ch2%c\np=%p\n"",s,ch1,ch2,p);
+    printf(""%s"",p);
+    return 0;
+}","C"
+"392","查找子串","<p style=""text-align: left;"">本题要求实现一个字符串查找的简单函数。</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">char *search( char *s, char *t );</p><p style=""text-align: left;"">函数search在字符串s中查找子串t，返回子串t在s中的首地址。若未找到，则返回NULL。</p>","<p>第一行一个字符串s。（|s|&lt;30）</p><p>第二行一个字符串t。（|t|&lt;30）</p>","<p>一个整数，表示t在s中的首地址。<br /></p>","[{""input"": ""The C Programming Language\nram\n"", ""output"": ""10""}, {""input"": ""The C Programming Language\nbored\n"", ""output"": ""-1""}]","395d27abee3f95c174f337717db3d7a3","#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+char s[40],t[40];
+int f=0;
+int search(char s[],char t[],int i,int j){
+     if(s[i]==t[j] && j==strlen(t)-1) return 1;
+     else if(s[i]==t[j]) return search(s,t,i+1,j+1);
+     else return 0;
+}
+int main(){
+	gets(s);
+	gets(t);
+    for(int i=0;i<strlen(s);i++){	
+    		if(search(s,t,i,0)==1){
+    			f=1;
+    			printf(""%d"",i);
+    			break;
+			}
+	}
+	if(f==0) printf(""-1"");
+	return 0;
+}","C"
+"393","奇数值结点链表","<p style=""text-align: left;"">本题要求实现两个函数，分别将读入的数据存储为单链表、将链表中奇数值的结点重新组成一个新的链表。链表结点定义如下：</p><p style=""text-align: left;"">struct ListNode {</p><p style=""text-align: left;"">int data;</p><p style=""text-align: left;"">ListNode *next;</p><p style=""text-align: left;"">};</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">struct ListNode *readlist();</p><p style=""text-align: left;"">struct ListNode *getodd( struct ListNode **L );</p><p style=""text-align: left;"">函数readlist从标准输入读入一系列正整数，按照读入顺序建立单链表。当读到−1时表示输入结束，函数应返回指向单链表头结点的指针。</p><p style=""text-align: left;"">函数getodd将单链表L中奇数值的结点分离出来，重新组成一个新的链表。返回指向新链表头结点的指针，同时将L中存储的地址改为删除了奇数值结点后的链表的头结点地址（所以要传入L的指针）。</p>","<p>输入若干数（输入-1结束，-1不算在链表中）<br /></p>","<p>输出两行。</p><p>第一行为奇数值链表，第二行为偶数值链表。</p><p>每行输出为若干整数，每个整数后输出空格。（包括每行的最后一个数）</p>","[{""input"": ""1 2 2 3 4 5 6 7 -1"", ""output"": ""1 3 5 7 \n2 2 4 6 \n""}]","94c896967ce2c00b7460451c11eed04c","#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <ctype.h>
+#include <stdlib.h>
+
+#define rep(i, l, r) for(int i = l, i##end = r; i <= i##end; ++i)
+#define per(i, l, r) for(int i = r, i##end = l; i >= i##end; --i)
+#define repo(i, l, r) for(int i = l, i##end = r; i < i##end; ++i)
+#define debug(x) printf(""%s : %d, L: %d\n"", #x, (x), __LINE__)
+
+typedef struct ListNode {
+	int data;
+	struct ListNode *next;
+} ListN;
+
+ListN *readlist();
+ListN *getodd();
+void Print(ListN*);
+
+ListN *readlist() {
+	ListN *pre, *now, *h;
+	pre = NULL, h = now = malloc(sizeof(ListN));
+	int x;
+	while (scanf(""%d"", &x), x != -1) {
+		now->data = x;
+		if (pre) pre->next = now;
+		pre = now;
+		now = malloc(sizeof(ListN));
+		now->next = NULL;
+	}
+	return h;
+}
+
+ListN *getodd(ListN **head) {
+	ListN *H = *head;
+	ListN *odd = NULL, *even = NULL, *i = NULL, *j = NULL;
+
+	while (H) {
+		if (H->data % 2) {
+			if (i) i->next = H;
+			else odd = H;
+			i = H;
+		}
+		else {
+			if (j) j->next = H;
+			else even = H;
+			j = H;
+		}
+		H = H->next;
+	}
+
+	if (i) i->next = NULL;
+	if (j) j->next = NULL;
+	*head = even;
+	return odd;
+}
+void Print(ListN *H) {
+	while (H) {
+		printf(""%d "", H->data);
+		H = H->next;
+	}
+	puts("""");
+}
+
+int main() {
+	ListN *head = readlist();
+	ListN *odd = getodd(&head);
+	Print(odd);
+	Print(head);
+	return 0;
+}","C"
+"394","单链表结点删除","<p style=""text-align: left;"">本题要求实现两个函数，分别将读入的数据存储为单链表、将链表中所有存储了某给定值的结点删除。链表结点定义如下：</p><p style=""text-align: left;"">struct ListNode {</p><p style=""text-align: left;"">int data;</p><p style=""text-align: left;"">ListNode *next;</p><p style=""text-align: left;"">};</p><p style=""text-align: left;""><b>函数接口定义：</b></p><p style=""text-align: left;"">struct ListNode *readlist();</p><p style=""text-align: left;"">struct ListNode *deletem( struct ListNode *L, int m );</p><p style=""text-align: left;"">函数readlist从标准输入读入一系列正整数，按照读入顺序建立单链表。当读到−1时表示输入结束，函数应返回指向单链表头结点的指针。</p><p style=""text-align: left;"">函数deletem将单链表L中所有存储了m的结点删除。返回指向结果链表头结点的指针。</p>","<p>第一行输入若干数（输入-1结束，-1不算在链表中）</p><p>第二行输入一个整数m。</p>","<p>一行若干整数，表示删除m之后的单链表。<br /></p>","[{""input"": ""10 11 10 12 10 -1\n10\n"", ""output"": ""11 12 ""}]","8ec010b021bb3ef7f3044cfbdbf98ebc","#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <ctype.h>
+#include <stdlib.h>
+
+#define rep(i, l, r) for(int i = l, i##end = r; i <= i##end; ++i)
+#define per(i, l, r) for(int i = r, i##end = l; i >= i##end; --i)
+#define repo(i, l, r) for(int i = l, i##end = r; i < i##end; ++i)
+#define debug(x) printf(""%s : %d, L: %d\n"", #x, (x), __LINE__)
+
+typedef struct ListNode {
+	int data;
+	struct ListNode* nxt;
+} LNode;
+
+LNode *readlist() {
+	LNode *head, *pre;
+	head = pre = NULL;
+	int x;
+	while (scanf(""%d"", &x), x != -1) {
+		LNode *now = malloc(sizeof(LNode));
+		now->data = x;
+		if (pre) pre->nxt = now;
+		else head = now;
+		pre = now;
+	}
+	if (pre) pre->nxt = NULL;
+	return head;
+}
+void Print(LNode *H) {
+	while (H) {
+		printf(""%d "", H->data);
+		H = H->nxt;
+	}
+	puts("""");
+}
+
+LNode* deletem(LNode *H, int m) {
+	LNode *newH = NULL;
+	LNode *pre = NULL;
+	while (H) {
+		LNode *nxt = H->nxt;
+		int x = H->data;
+		if (x == m) free(H);
+		else {
+			if (!newH) newH = H;
+			if (pre) pre->nxt = H;
+			pre = H;
+		}
+		H = nxt;
+	}
+	if (pre) pre->nxt = NULL;
+	return newH;
+}
+
+int main() {
+	LNode *head = readlist();
+	int x;
+	scanf(""%d"", &x);
+	head = deletem(head, x);
+	Print(head);
+	return 0;
+}","C"
+"399","结构体数组","<p>输入学生人数n，然后构建一个结构体数组，结构体包含学号和学生成绩（都是int类型），然后输出成绩不及格（&lt;60）的学生的学号。</p>","<p>输入n，接着输入n名学生的信息，主要是学号和成绩；</p>","<p>输出成绩不及格学生的学号，每个学号一行。</p>","[{""input"": ""4\n121212 5\n121213 100\n121216 70\n121218 60"", ""output"": ""121212\n""}]","f6f17d2e311b127c7d507db49186ed41","#include <stdio.h>
+
+int main()
+{
+        int i,j;
+        int n;
+        scanf(""%d"",&n);
+        while(n--)
+        {
+                int x,y;
+                scanf(""%d%d"",&x,&y);
+                if(y<60)
+                {
+                        printf(""%d\n"",x);
+                }
+        }
+        return 0;
+}","C"
+"400","扫雷游戏1（函数）","<p style=""text-align: start;"">扫雷游戏是一款十分经典的单机小游戏。</p><p style=""text-align: start;"">现在有个简易版扫雷游戏：在1行m列的雷区中有一些格子含有地雷（称之为地雷格），其他格子不含地雷（称之为非地雷格）。玩家翻开一个非地雷格时，该格将会出现一个数字——提示周围格子中有多少个是地雷格。游戏的目标是在不翻出任何地雷格的条件下，找出所有的非地雷格。</p><p style=""text-align: start;"">现在给出1行m列的雷区中的地雷分布，要求计算出每个非地雷格周围的地雷格数。</p><p style=""text-align: start;""><strong>注：一个格子的周围格子包括其左、右两个方向上与之直接相邻的格子。</strong></p><p style=""text-align: start;""><strong>注意：请使用函数接口void transMap(char* input,char* output) 完成题目，其中input是传入字符串，output是最后要输出的字符串</strong><br /></p>","<p>输入文件第一行是一个整数m，表示雷区的列数。(1 &lt;= m &lt;= 100)</p><p>接下来一行，每行m个字符，描述了雷区中的地雷分布情况。字符’*’表示相应格子是地雷格，字符’?’表示相应格子是非地雷格。相邻字符之间无分隔符。</p>","<p>输出文件包含1行m个字符，描述整个雷区。用’*’表示地雷格，用周围的地雷个数表示非地雷格。相邻字符之间无分隔符。<br /></p>","[{""input"": ""3\n*??"", ""output"": ""*10""}, {""input"": ""3\n???"", ""output"": ""000""}, {""input"": ""3\n?*?"", ""output"": ""1*1""}]","46815d96c9affb4befcc1e673cc7728c","#include <stdio.h>
+#include <string.h>
+#include <assert.h>
+int n,m,k,t;
+char input[110],output[110];
+void transMap(char* input,char* output)
+{
+	int len=strlen(input);
+	assert(1 <= len && len <= 100);
+	assert(m == len);
+	for(int i=0;i<len;i++)
+	{
+		assert(input[i]=='*' || input[i]=='?');
+		if(input[i]=='?')
+		{
+			output[i] = (i-1>=0 && input[i-1]=='*') + (i+1<len && input[i+1]=='*') + '0';
+		}
+		else output[i]=input[i];
+	}
+	return;
+}
+int main()
+{
+	int i,j;
+	scanf(""%d"",&m);
+	scanf(""%s"",input);
+	transMap(input,output);
+	printf(""%s\n"",output);
+	return 0;
+}","C"
+"401","打分（指针）","<p style=""text-align: start;"">高中作文打分（满分为60分），为了避免作文打分的主观因素的影响，一般会请n个老师进行打分，从中去掉最高分和最低分，对保留的求和并平均。</p><p style=""text-align: start;"">现在给定n个老师打分的情况，你需要求出最高分和最低分，并分别存到指针变量p和q中（int类型指针）；对剩下的分数求和平均保存到指针变量r（double类型指针）中。</p><p style=""text-align: start;"">程序最后一行请输出如下代码：</p><p>printf(&quot;%d %d %.2f\n&quot;,*p,*q,*r);</p>","<p style=""text-align: start;"">一行一个整数n。（$ 3 &lt;= n &lt;= 10 $）<br /></p><p style=""text-align: start;"">一行n个整数表示n位老师打分情况数组score。（$ 0 &lt;= score[i] &lt;= 60$）</p>","<p>按题目描述中的代码进行输出。（p、q、r分别输出的是最高分、最低分、剩下的平均分）<br /></p>","[{""input"": ""3\n60 60 60"", ""output"": ""60 60 60.00""}]","f3066719a0733d3590ad966263a7421e","#include <stdio.h>
+#include <assert.h>
+int n,m,k,t;
+int a[11];
+int main()
+{
+	int i,j;
+	scanf(""%d"",&n);
+	assert(3<=n && n<=10);
+	for(i=1;i<=n;i++)
+	{
+		scanf(""%d"",&a[i]);
+		assert(0<=a[i] && a[i]<=60);
+	}
+	int *p = &a[1],*q=&a[1];
+	double ret=0;
+	double *r = &ret;
+	for(i=1;i<=n;i++)
+	{
+		if(*p < a[i])p=&a[i];
+		if(*q > a[i])q=&a[i];
+		*r += a[i];
+	}
+	*r -= *p+*q;
+	*r /= (n-2);
+	printf(""%d %d %.2f\n"",*p,*q,*r);
+	return 0;
+}","C"
+"402","链表操作","<p>输入一串int类型的数字以-1结束输入，将读取的不重复的数字构建成链表。并按照指示删除指定数字的节点，最后将剩余的链表的数字依次输出。</p>","<p>输入要求链表的输入用-1结束，将不重复的数字构建成链表，比如 1 2 1 2 5 6 4 -1 构建成的链表 1 2 5 6 4；</p><p>接着输入要删除的数字。</p>","<p>输出删除指定数字后的链表，中间用空格隔开，最后一个数字有空格。</p>","[{""input"": ""1 2 3 4 5 6 5 4 6 -1\n4"", ""output"": ""1 2 3 5 6""}]","97bfe4db418b22dcf2fe105311e090c8","#include<stdio.h>
+#include<stdlib.h>
+typedef struct node{
+	int n;
+	struct node *next;
+	
+}LinkNode;
+
+LinkNode *create(){
+	LinkNode *head=NULL,*p=NULL,*tail=NULL,*q=NULL;
+	
+	p= (LinkNode *)malloc(sizeof(LinkNode)*1);
+	scanf(""%d"",&p->n);
+	p->next = NULL;
+	
+	while( p->n!=-1){
+		if(head ==NULL){
+			head = p;
+			tail = p;
+		}
+		else 
+		{
+			q=head;
+			while(q!=NULL&&q->n!=p->n){
+				 q=q->next;
+			}
+			if(q==NULL){
+				tail->next = p;
+				tail = p;
+			}
+//			else free(p);
+		}
+		p= (LinkNode *)malloc(sizeof(LinkNode)*1);
+		scanf(""%d"",&p->n);
+		p->next = NULL;
+		
+	}
+	
+	return head;
+}
+
+
+LinkNode *delete(LinkNode *head,int m){
+	LinkNode *p=NULL,*q=NULL;
+	while(head->n==m&&head!=NULL){
+		p=head;
+		head = head->next;
+		free(p);
+		if(head==NULL){
+			break;
+		}
+	}
+	
+	p =head;
+	while(p!=NULL){
+		if(p->n==m){
+			q->next=p->next;
+			free(p);
+			p=q->next;
+			
+		} 
+		else{
+			q=p;
+			p=p->next;
+		}
+	}
+	return head;
+}
+
+void printlink(LinkNode *head){
+	LinkNode *p=head;
+	while(p!=NULL){
+		printf(""%d "",p->n);  //有空格
+		p=p->next; 
+	}
+}
+
+int main(){
+	
+		int m;
+		LinkNode *head,*last;
+		head = create();
+	//	printlink(head);
+		scanf(""%d"",&m); 
+		last = delete(head,m);
+		
+		printlink(last);
+		
+		return 0;
+	
+}","C"
+"474","统计大写辅音字母","<p>输入一行字符串（少于100个字符），包含空格和特殊符号等。 统计并输出其中大写辅音字母的个数。大写辅音字母是指除&#039;A&#039; , &#039;E&#039; , &#039;I&#039; , &#039; O &#039; ,  &#039; U &#039;以外的大写字母。试编写相应程序。<br /></p>","<p>输入一行字符串（少于100个字符），包含空格和特殊符号等。<br /><br /></p>","<p>输出该字符串中包含大写辅音字母的数量。</p>","[{""input"": ""DASE school"", ""output"": ""2""}]","e75dc602889a26009d023460e88aacab","#include ""stdio.h""
+
+int main(int argc, char const *argv[])
+{
+    char x;
+    int cnt = 0, c = 0;
+    char str[100];
+    gets(str);
+
+    while (str[c++] != '\0')
+    {
+        x = str[c - 1];
+        if (x >= 66 && x <= 90 && x != 69 && x != 73 && x != 79 && x != 85)
+        {
+            cnt++;
+        }
+    }
+    printf(""%d"", cnt);
+    return 0;
+}","C"
+"475","字符串替换","<p>输入一个字符串（少于 80 个字符），包含空格和特殊符号等。将其中的大写字母用下面列出的对应大写字母替换， 其余字符不变， 输出替 换后的字符串。试编写相应程序。</p><p>原字母对应字母</p><p>A ——&gt; Z</p><p>B ——&gt; Y</p><p>C ——&gt; X</p><p>D ——&gt; W</p><p>...</p><p>X ——&gt; C</p><p>Y ——&gt; B</p><p>Z ——&gt; A<br /></p>","<p>输入一个字符串（少于 80 个字符），包含空格和特殊符号等。<br /></p>","<p>输入一个字符串（少于 80 个字符），包含空格和特殊符号等。<br /></p>","[{""input"": ""DASE"", ""output"": ""WZHV""}, {""input"": ""HSAHD NDUEAPSJDI wiziaijsdzjisiadasdde"", ""output"": ""SHZSW MWFVZKHQWR wiziaijsdzjisiadasdde""}]","b6c7a5d009bd4e16d7850d61d90cb13c","#include ""stdio.h""
+
+int main(int argc, char const *argv[])
+{
+    char x;
+    char word[81];
+    int cnt = 0;
+    gets(word);
+    while (word[cnt] != '\0')
+    {
+        x = word[cnt];
+        if (x>=65 && x<=90)
+        {
+            word[cnt] = (155 - x);
+        }else
+        {
+            word[cnt] = x;
+        }
+        cnt++;
+        
+    }
+    word[cnt] = '\0';
+    // for (int i = 0; i < cnt; i++)
+    // {
+    //     printf(""%c"",word[i]);
+    // }
+    printf(""%s"",word);
+    return 0;
+}","C"
+"476","字符串转换成十进制整数。","<p>输入一个以字符 &quot;&quot; #&quot;&quot; 结束的字符串， 滤去所有的非十六进 制字符 （不分大小写）， 组成一个 新的表示十六进 制数字的 字符 串， 然后 将其转换为十进制 数后输出 。如果过滤后字符串的首字符为 ＂-＂， 代表该 数是负数。试编写相应程序。<br /></p>","<p>输入一个以字符 &quot;&quot; #&quot;&quot; 结束的字符串<br /></p>","<p>输出该字符串对应生成的十进制表示</p>","[{""input"": ""-sasd#"", ""output"": ""-173""}]","27d2e6f16dd61f5a29663d170f7893eb","#include ""stdio.h""
+#include ""math.h""
+int main(int argc , char const *argv[])
+{
+    char x;
+    int cnt = 0,cnt2 = 1,sum=0,cnt3 = 0;
+    int num[80];
+    char str[100];
+    gets(str);
+    while (str[cnt3++] != '#')
+    {
+        x = str[cnt3-1];
+        if (x >= 48 && x<= 57)
+        {
+            num[cnt2] = x-48;
+            cnt = 1;
+            cnt2++;
+
+        }else if (x>= 65 && x<= 70)
+        {
+            num[cnt2] = x - 55;
+            cnt = 1;
+            cnt2++;
+        }else if (x>=97 && x<=102)
+        {
+            num[cnt2] = x - 87;
+            cnt = 1;
+            cnt2++;
+        }
+        else if (x == '-' && cnt == 0)
+        {
+            num[0] = 1;
+            
+            cnt =1;
+        }
+        
+    }
+    
+    for (int i = cnt2 -1; i >= 0; i--)
+    {
+        if (i == 0 && num[i] == 1)
+        {
+            sum = -sum;
+        }else
+        {
+            sum += num[i] * pow(16,cnt2-1 -i);
+        }
+        
+        
+    }
+    
+    
+    printf(""%d"",sum);
+    return 0;
+}","C"

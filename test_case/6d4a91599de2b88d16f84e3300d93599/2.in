@@ -1,0 +1,1 @@
+Plenty of memory must be given to Docker. On macOS, hosts cannot connect to containers IP addresses by default.

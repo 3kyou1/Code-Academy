@@ -1,0 +1,23 @@
+[Teacherllm]
+model = "/home/LLMs/Qwen/Qwen3-32B/"
+base_url = "http://localhost:6444/v1"
+api_key = "EMPTY"
+
+
+
+[example]
+model = "ecnu-max"
+base_url = "https://chat.ecnu.edu.cn/open/api/v1"
+api_key = "sk-0678f74af6a040c69b31cce2dcf7ea54"
+
+[local]
+model = "/home/LLMs/Qwen/Qwen2.5-72B-Instruct"
+base_url = "http://localhost:6444/v1"
+api_key = "EMPTY"
+
+
+
+[Studentllm]
+model = "/home/LLMs/Qwen/Qwen3-32B/"
+base_url = "http://localhost:6444/v1"
+api_key = "EMPTY"

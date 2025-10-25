@@ -1,0 +1,10 @@
+Please provide the problem-solving approach for the following question!
+Question:
+{question}
+
+Do not provide the code answer, only give the general problem-solving approach.
+
+Please place the problem-solving approach within the following tags:
+<strategy>
+...
+</strategy>

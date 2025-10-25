@@ -1,0 +1,75 @@
+{
+    "spj": false,
+    "test_cases": {
+        "1": {
+            "stripped_output_md5": "fd41315e9af16fc94d7913895ebfc0d2",
+            "input_size": 2,
+            "output_size": 8,
+            "input_name": "1.in",
+            "output_name": "1.out"
+        },
+        "2": {
+            "stripped_output_md5": "a51c673101bc78810db2845872935042",
+            "input_size": 2,
+            "output_size": 8,
+            "input_name": "2.in",
+            "output_name": "2.out"
+        },
+        "3": {
+            "stripped_output_md5": "bf2401f0987eaad87fb4370a451af831",
+            "input_size": 3,
+            "output_size": 8,
+            "input_name": "3.in",
+            "output_name": "3.out"
+        },
+        "4": {
+            "stripped_output_md5": "7f8fb6a26db7b4cbac33c065851dba08",
+            "input_size": 3,
+            "output_size": 8,
+            "input_name": "4.in",
+            "output_name": "4.out"
+        },
+        "5": {
+            "stripped_output_md5": "ec913500017a232d7df4522955e6e66b",
+            "input_size": 4,
+            "output_size": 8,
+            "input_name": "5.in",
+            "output_name": "5.out"
+        },
+        "6": {
+            "stripped_output_md5": "f8efb9fe32dbb3209e9fd55afd3461ab",
+            "input_size": 4,
+            "output_size": 8,
+            "input_name": "6.in",
+            "output_name": "6.out"
+        },
+        "7": {
+            "stripped_output_md5": "2b52a0b8132a1d43f9f7572f1082cee1",
+            "input_size": 4,
+            "output_size": 8,
+            "input_name": "7.in",
+            "output_name": "7.out"
+        },
+        "8": {
+            "stripped_output_md5": "09d7395ffca1861b7e82c35117c4b004",
+            "input_size": 4,
+            "output_size": 8,
+            "input_name": "8.in",
+            "output_name": "8.out"
+        },
+        "9": {
+            "stripped_output_md5": "eb4df7e9ba8d3e412f5a78596d662b18",
+            "input_size": 4,
+            "output_size": 8,
+            "input_name": "9.in",
+            "output_name": "9.out"
+        },
+        "10": {
+            "stripped_output_md5": "811839b4a7502b5943cde249977595d2",
+            "input_size": 5,
+            "output_size": 8,
+            "input_name": "10.in",
+            "output_name": "10.out"
+        }
+    }
+}

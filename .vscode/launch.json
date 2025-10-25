@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "name": "Python调试器: 当前文件",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/traintest.py",
+            "console": "integratedTerminal",
+            "python": "/home/hang_su/miniconda3/envs/langgraph/bin/python",
+            "cwd": "/home/hang_su/Code-Academy",
+            "env": {
+                "PYTHONPATH": "/home/hang_su/Code-Academy"
+            }
+        }
+    ]
+}
